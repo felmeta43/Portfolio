@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Login — Portfolio Pack</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0f; --surface: #13131a; --border: #2a2a3d;
+      --text: #e8e8f0; --muted: #8888aa; --accent: #6c63ff;
+    }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
+    body::before { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(108,99,255,.15) 0%, transparent 70%); pointer-events: none; }
+
+    .login-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 2.5rem; width: 100%; max-width: 420px;
+      position: relative;
+    }
+    .card-logo { display: flex; align-items: center; gap: .75rem; margin-bottom: 2rem; justify-content: center; }
+    .logo-icon { width: 44px; height: 44px; background: var(--accent); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 900; color: white; }
+    .card-logo span { font-size: 1.2rem; font-weight: 800; }
+
+    h1 { font-size: 1.5rem; font-weight: 800; text-align: center; margin-bottom: .4rem; }
+    .subtitle { text-align: center; color: var(--muted); font-size: .875rem; margin-bottom: 2rem; }
+
+    .form-group { margin-bottom: 1.1rem; }
+    label { display: block; font-size: .78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: .4rem; }
+    input { width: 100%; background: rgba(255,255,255,.04); border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: .75rem 1rem; font-size: .95rem; outline: none; transition: border-color .2s; font-family: inherit; }
+    input:focus { border-color: var(--accent); }
+
+    .btn-login { width: 100%; background: var(--accent); color: white; border: none; border-radius: 8px; padding: .85rem; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all .2s; margin-top: .5rem; }
+    .btn-login:hover { background: #7c73ff; transform: translateY(-1px); }
+    .btn-login:active { transform: translateY(0); }
+
+    .error-msg { background: rgba(255,107,107,.1); border: 1px solid rgba(255,107,107,.3); color: #ff7b72; padding: .75rem 1rem; border-radius: 6px; font-size: .85rem; margin-top: 1rem; display: none; }
+    .error-msg.show { display: block; }
+
+    .hint { background: rgba(108,99,255,.08); border: 1px solid rgba(108,99,255,.2); border-radius: 8px; padding: 1rem; margin-top: 1.5rem; }
+    .hint p { font-size: .8rem; color: var(--muted); line-height: 1.6; }
+    .hint strong { color: var(--text); font-family: monospace; }
+
+    .back-link { display: block; text-align: center; margin-top: 1.5rem; color: var(--muted); font-size: .82rem; text-decoration: none; }
+    .back-link:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <div class="card-logo">
+      <div class="logo-icon">P</div>
+      <span>Portfolio Dashboard</span>
+    </div>
+    <h1>Welcome back</h1>
+    <p class="subtitle">Sign in to manage your portfolio</p>
+
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="admin" autocomplete="username" required />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" required />
+      </div>
+      <button type="submit" class="btn-login" id="loginBtn">Sign In</button>
+    </form>
+
+    <div class="error-msg" id="errorMsg">
+      Incorrect credentials. Please try again.
+    </div>
+
+    <div class="hint">
+      <p>Default credentials:<br>
+        Username: <strong>admin</strong> &nbsp;·&nbsp; Password: <strong>admin2024</strong>
+      </p>
+    </div>
+
+    <a href="../index.html" class="back-link">← Back to Portfolio Pack</a>
+  </div>
+
+  <script src="../assets/js/portfolio-store.js"></script>
+  <script>
+    // If already logged in, redirect
+    if (sessionStorage.getItem('portfolioAuth') === 'true') {
+      window.location.href = 'index.html';
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const data = PortfolioStore.get();
+      const auth = data.auth || { username: 'admin', password: 'admin2024' };
+
+      const btn = document.getElementById('loginBtn');
+      btn.textContent = 'Signing in…';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        if (username === auth.username && password === auth.password) {
+          sessionStorage.setItem('portfolioAuth', 'true');
+          sessionStorage.setItem('portfolioAuthUser', username);
+          window.location.href = 'index.html';
+        } else {
+          document.getElementById('errorMsg').classList.add('show');
+          btn.textContent = 'Sign In';
+          btn.disabled = false;
+        }
+      }, 500);
+    }
+  </script>
+</body>
+</html>

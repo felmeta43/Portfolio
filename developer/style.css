@@ -14,6 +14,43 @@
   --accent: #58a6ff;
 }
 
+[data-theme="light"] {
+  --bg: #f6f8fa;
+  --bg2: #ffffff;
+  --bg3: #eaeef2;
+  --border: #d0d7de;
+  --text: #1f2328;
+  --muted: #636c76;
+  --blue: #0969da;
+  --green: #1a7f37;
+  --purple: #8250df;
+  --red: #cf222e;
+  --accent: #0969da;
+}
+
+[data-theme="light"] #navbar { background: rgba(246,248,250,.95) !important; }
+[data-theme="light"] .mobile-menu { background: #ffffff; }
+[data-theme="light"] .btn-primary { color: #ffffff; }
+[data-theme="light"] .form-submit { color: #ffffff; }
+
+/* Nav controls (theme + lang) */
+.nav-controls { display: flex; align-items: center; gap: .4rem; }
+
+/* TESTIMONIALS MINI */
+.testi-mini { background: var(--bg2); }
+.testi-mini .container { padding: 5rem 2rem; }
+.testi-grid-dev { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
+.tm-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; display: flex; flex-direction: column; }
+.tm-stars { color: #f7971e; margin-bottom: .75rem; font-size: .95rem; }
+.tm-text { font-size: .875rem; color: var(--muted); line-height: 1.7; font-style: italic; margin-bottom: 1.25rem; flex: 1; }
+.tm-author { display: flex; align-items: center; gap: .75rem; }
+.tm-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 700; color: white; flex-shrink: 0; }
+.tm-name { font-size: .875rem; font-weight: 700; }
+.tm-role { font-size: .75rem; color: var(--muted); }
+.testi-cta { text-align: center; }
+.testi-empty { text-align: center; color: var(--muted); font-size: .9rem; padding: 2rem; }
+.testi-empty a { color: var(--accent); text-decoration: none; }
+
 html { scroll-behavior: smooth; }
 body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,6 +20,17 @@
       --accent4: #f7971e;
       --accent5: #38f9d7;
     }
+
+    [data-theme="light"] {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --surface2: #f0f0f0;
+      --border: #e0e0e0;
+      --text: #111;
+      --muted: #666;
+    }
+    [data-theme="light"] nav { background: rgba(248,249,250,.92); }
+    [data-theme="light"] .template-card:hover { box-shadow: 0 20px 60px rgba(0,0,0,.12); }
 
     html { scroll-behavior: smooth; }
 
@@ -292,6 +303,26 @@
     .pricing-features li { display: flex; align-items: center; gap: .5rem; font-size: .875rem; }
     .pricing-features li::before { content: '✓'; color: var(--accent3); font-weight: 700; }
 
+    /* ── TOOL CARDS ── */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.75rem;
+      text-decoration: none; color: inherit;
+      display: flex; flex-direction: column; gap: .75rem;
+      transition: all .3s;
+    }
+    .tool-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+    .tool-icon { font-size: 2rem; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+    .tool-card h3 { font-size: 1.05rem; font-weight: 700; }
+    .tool-card p { font-size: .85rem; color: var(--muted); line-height: 1.55; flex: 1; }
+    .tool-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .82rem; font-weight: 600; text-decoration: none; margin-top: .25rem; }
+
     /* ── FAQ ── */
     .faq-list { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: .75rem; }
     .faq-item {
@@ -352,16 +383,19 @@
   <div class="nav-logo">PortfolioPack</div>
   <ul class="nav-links">
     <li><a href="#templates">Templates</a></li>
-    <li><a href="#features">Features</a></li>
+    <li><a href="#power-features">Features</a></li>
     <li><a href="#pricing">Pricing</a></li>
     <li><a href="#faq">FAQ</a></li>
   </ul>
-  <a href="#templates" class="btn btn-primary" style="padding:.55rem 1.2rem;font-size:.875rem;">Browse Templates</a>
+  <div style="display:flex;align-items:center;gap:.75rem">
+    <button onclick="(function(){const t=document.documentElement;const n=t.getAttribute('data-theme')==='dark'?'light':'dark';t.setAttribute('data-theme',n);localStorage.setItem('ppTheme',n);this.textContent=n==='dark'?'☀️':'🌙';}).call(this)" id="themeToggle" style="background:transparent;border:1px solid var(--border);color:var(--text);padding:.4rem .7rem;border-radius:8px;cursor:pointer;font-size:1rem">🌙</button>
+    <a href="#templates" class="btn btn-primary" style="padding:.55rem 1.2rem;font-size:.875rem;">Browse Templates</a>
+  </div>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-badge"><span></span> 5 Premium Templates Included</div>
+  <div class="hero-badge"><span></span> 5 Premium Templates + 8 Power Features</div>
   <h1>The Ultimate<br><span class="gradient-text">Portfolio Pack</span></h1>
   <p class="hero-sub">Stunning, ready-to-deploy portfolio websites for developers, photographers, agencies, companies & freelancers. Buy once, use forever.</p>
   <div class="hero-actions">
@@ -553,6 +587,74 @@
   </div>
 </section>
 
+<!-- POWER FEATURES / TOOLS -->
+<section class="section" id="power-features">
+  <div class="section-header">
+    <div class="section-tag">Power Features</div>
+    <h2>8 Built-in Features</h2>
+    <p class="section-sub">Every pack comes with a full suite of tools to manage, track, and share your portfolio — no backend required.</p>
+  </div>
+  <div class="tools-grid">
+
+    <a href="dashboard/index.html" class="tool-card" style="border-color:rgba(108,99,255,.3)">
+      <div class="tool-icon" style="background:rgba(108,99,255,.15)">⚙️</div>
+      <h3>Portfolio Dashboard</h3>
+      <p>Login-protected admin panel. Edit profile, manage projects, skills, education, experience, certificates, and approve testimonials — no code needed.</p>
+      <span class="tool-link" style="color:#6c63ff">Open Dashboard →</span>
+    </a>
+
+    <a href="analytics/index.html" class="tool-card" style="border-color:rgba(34,197,94,.3)">
+      <div class="tool-icon" style="background:rgba(34,197,94,.15)">📈</div>
+      <h3>Visitor Analytics</h3>
+      <p>Track total visitors, daily visit trends, top-viewed projects, and visitor countries — visualized with beautiful Chart.js charts. 7/30/90 day ranges.</p>
+      <span class="tool-link" style="color:#22c55e">View Analytics →</span>
+    </a>
+
+    <a href="resume-builder/index.html" class="tool-card" style="border-color:rgba(49,130,206,.3)">
+      <div class="tool-icon" style="background:rgba(49,130,206,.15)">📄</div>
+      <h3>Resume Builder</h3>
+      <p>Generate a polished PDF resume in seconds. Choose from 3 professional templates (Classic, Modern, Minimal). Content auto-fills from your dashboard.</p>
+      <span class="tool-link" style="color:#3182ce">Build Resume →</span>
+    </a>
+
+    <a href="qr-portfolio/index.html" class="tool-card" style="border-color:rgba(247,151,30,.3)">
+      <div class="tool-icon" style="background:rgba(247,151,30,.15)">📱</div>
+      <h3>QR Code Portfolio</h3>
+      <p>Generate a scannable QR code linked to your portfolio URL. Customize colors and size, download as PNG, and share on LinkedIn, business cards, or presentations.</p>
+      <span class="tool-link" style="color:#f7971e">Generate QR →</span>
+    </a>
+
+    <a href="testimonials/index.html" class="tool-card" style="border-color:rgba(236,72,153,.3)">
+      <div class="tool-icon" style="background:rgba(236,72,153,.15)">⭐</div>
+      <h3>Testimonials System</h3>
+      <p>Collect client reviews through a public submission form. Review and approve testimonials in the dashboard before they appear on your portfolio.</p>
+      <span class="tool-link" style="color:#ec4899">View Testimonials →</span>
+    </a>
+
+    <div class="tool-card" style="border-color:rgba(56,249,215,.3);cursor:default">
+      <div class="tool-icon" style="background:rgba(56,249,215,.15)">🌍</div>
+      <h3>Multi-Language Support</h3>
+      <p>Switch between English, Amharic (አማርኛ), and Afaan Oromo with one click. Especially valuable for Ethiopian professionals reaching local and global audiences.</p>
+      <span style="font-size:.78rem;color:var(--muted)">🇪🇹 EN · አማ · OM built-in</span>
+    </div>
+
+    <div class="tool-card" style="border-color:rgba(247,197,30,.3);cursor:default">
+      <div class="tool-icon" style="background:rgba(247,197,30,.15)">🌙</div>
+      <h3>Dark / Light Mode</h3>
+      <p>Every template ships with a polished dark and light theme. Visitor preference is saved automatically and respects system OS settings.</p>
+      <span style="font-size:.78rem;color:var(--muted)">System preference aware</span>
+    </div>
+
+    <div class="tool-card" style="border-color:rgba(88,166,255,.3);cursor:default">
+      <div class="tool-icon" style="background:rgba(88,166,255,.15)">🔗</div>
+      <h3>Social Media Integration</h3>
+      <p>Display LinkedIn, GitHub, Facebook, Telegram, TikTok, and YouTube links with branded hover colors. Manage all links from the dashboard.</p>
+      <span style="font-size:.78rem;color:var(--muted)">6 platforms supported</span>
+    </div>
+
+  </div>
+</section>
+
 <!-- FEATURES -->
 <section class="section" id="features">
   <div class="section-header">
@@ -740,7 +842,7 @@ function toggleFaq(btn) {
 const observer = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
 }, { threshold: 0.1 });
-document.querySelectorAll('.template-card, .feature-card, .step, .pricing-card').forEach(el => {
+document.querySelectorAll('.template-card, .feature-card, .step, .pricing-card, .tool-card').forEach(el => {
   el.style.opacity = '0'; el.style.transform = 'translateY(20px)';
   el.style.transition = 'opacity .5s ease, transform .5s ease';
   observer.observe(el);
@@ -752,7 +854,15 @@ const visObs = new IntersectionObserver(entries => {
     }
   });
 }, { threshold: 0.1 });
-document.querySelectorAll('.template-card, .feature-card, .step, .pricing-card').forEach(el => visObs.observe(el));
+document.querySelectorAll('.template-card, .feature-card, .step, .pricing-card, .tool-card').forEach(el => visObs.observe(el));
+
+// Theme persistence
+(function() {
+  const saved = localStorage.getItem('ppTheme') || 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+  const btn = document.getElementById('themeToggle');
+  if (btn) btn.textContent = saved === 'dark' ? '🌙' : '☀️';
+})();
 </script>
 </body>
 </html>

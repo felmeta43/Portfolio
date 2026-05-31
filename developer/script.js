@@ -48,12 +48,13 @@ const style = document.createElement('style');
 style.textContent = '.animate-in { opacity: 1 !important; transform: translateY(0) !important; }';
 document.head.appendChild(style);
 
-// Navbar scroll effect
+// Navbar scroll effect — theme-aware
 window.addEventListener('scroll', () => {
   const nav = document.getElementById('navbar');
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
   nav.style.background = window.scrollY > 50
-    ? 'rgba(13,17,23,0.98)'
-    : 'rgba(13,17,23,0.9)';
+    ? (isLight ? 'rgba(246,248,250,0.98)' : 'rgba(13,17,23,0.98)')
+    : (isLight ? 'rgba(246,248,250,0.95)' : 'rgba(13,17,23,0.9)');
 });
 
 // Hamburger

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Builder — Portfolio Pack</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0f; --surface: #13131a; --surface2: #1c1c26; --border: #2a2a3d;
+      --text: #e8e8f0; --muted: #8888aa; --accent: #6c63ff;
+    }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* Header */
+    .header { display: flex; align-items: center; padding: 1rem 2rem; background: var(--surface); border-bottom: 1px solid var(--border); gap: 1rem; flex-wrap: wrap; }
+    .header h1 { font-size: 1.1rem; font-weight: 800; }
+    .header p { font-size: .8rem; color: var(--muted); }
+    .header-actions { margin-left: auto; display: flex; gap: .75rem; flex-wrap: wrap; }
+    .back-link { color: var(--muted); text-decoration: none; font-size: .85rem; display: flex; align-items: center; gap: .4rem; }
+    .back-link:hover { color: var(--text); }
+    .btn { padding: .6rem 1.2rem; border-radius: 8px; font-size: .85rem; font-weight: 600; cursor: pointer; transition: all .2s; border: none; font-family: inherit; }
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-primary:hover { background: #7c73ff; }
+    .btn-secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    /* Layout */
+    .layout { display: grid; grid-template-columns: 280px 1fr; min-height: calc(100vh - 65px); }
+    .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 1.5rem; display: flex; flex-direction: column; gap: 1.5rem; overflow-y: auto; }
+    .preview-area { padding: 2rem; overflow-y: auto; background: #888; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+
+    /* Sidebar controls */
+    .control-group { display: flex; flex-direction: column; gap: .6rem; }
+    .control-group label { font-size: .72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    select, input { background: var(--surface2); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: .55rem .8rem; font-size: .85rem; outline: none; transition: border-color .2s; font-family: inherit; width: 100%; }
+    select:focus, input:focus { border-color: var(--accent); }
+
+    /* Template thumbnails */
+    .template-options { display: flex; flex-direction: column; gap: .5rem; }
+    .template-opt { display: flex; align-items: center; gap: .75rem; padding: .65rem .85rem; border-radius: 8px; border: 2px solid var(--border); cursor: pointer; transition: all .2s; }
+    .template-opt.active { border-color: var(--accent); background: rgba(108,99,255,.08); }
+    .template-opt:hover { border-color: rgba(108,99,255,.4); }
+    .tpl-thumb { width: 36px; height: 44px; border-radius: 3px; flex-shrink: 0; }
+    .tpl-info strong { display: block; font-size: .82rem; }
+    .tpl-info span { font-size: .72rem; color: var(--muted); }
+
+    /* Section toggles */
+    .section-toggles { display: flex; flex-direction: column; gap: .4rem; }
+    .toggle-item { display: flex; align-items: center; justify-content: space-between; padding: .45rem .75rem; border-radius: 6px; background: var(--surface2); }
+    .toggle-label { font-size: .82rem; }
+    .toggle-switch { position: relative; width: 36px; height: 20px; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider { position: absolute; inset: 0; background: var(--border); border-radius: 20px; cursor: pointer; transition: .3s; }
+    .toggle-slider::before { content: ''; position: absolute; width: 14px; height: 14px; border-radius: 50%; background: white; top: 3px; left: 3px; transition: .3s; }
+    .toggle-switch input:checked + .toggle-slider { background: var(--accent); }
+    .toggle-switch input:checked + .toggle-slider::before { transform: translateX(16px); }
+
+    /* Resume paper */
+    .resume-paper {
+      width: 794px; min-height: 1123px; background: white; color: #111;
+      box-shadow: 0 8px 40px rgba(0,0,0,.4); position: relative;
+      font-family: 'Georgia', serif;
+    }
+
+    /* ── TEMPLATE 1: Classic ── */
+    .resume-paper.tpl-classic { padding: 48px; }
+    .tpl-classic .r-header { border-bottom: 2px solid #1a365d; padding-bottom: 20px; margin-bottom: 24px; }
+    .tpl-classic .r-name { font-size: 2rem; font-weight: 700; color: #1a365d; margin-bottom: 4px; font-family: 'Segoe UI', sans-serif; }
+    .tpl-classic .r-title { font-size: 1rem; color: #555; margin-bottom: 10px; font-family: 'Segoe UI', sans-serif; }
+    .tpl-classic .r-contact { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: .8rem; color: #555; font-family: 'Segoe UI', sans-serif; }
+    .tpl-classic .r-contact a { color: #1a365d; text-decoration: none; }
+    .tpl-classic .r-section { margin-bottom: 22px; }
+    .tpl-classic .r-section-title { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: #1a365d; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; margin-bottom: 12px; font-family: 'Segoe UI', sans-serif; }
+    .tpl-classic .r-bio { font-size: .88rem; line-height: 1.7; color: #444; }
+    .tpl-classic .r-item { margin-bottom: 14px; }
+    .tpl-classic .r-item-title { font-size: .92rem; font-weight: 700; font-family: 'Segoe UI', sans-serif; color: #1a202c; }
+    .tpl-classic .r-item-sub { font-size: .82rem; color: #555; margin-bottom: 4px; font-family: 'Segoe UI', sans-serif; }
+    .tpl-classic .r-item-desc { font-size: .82rem; color: #444; line-height: 1.6; }
+    .tpl-classic .r-skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .tpl-classic .r-skill-item { display: flex; align-items: center; gap: 8px; font-size: .8rem; font-family: 'Segoe UI', sans-serif; }
+    .tpl-classic .r-skill-bar { flex: 1; height: 4px; background: #e2e8f0; border-radius: 2px; overflow: hidden; }
+    .tpl-classic .r-skill-fill { height: 100%; background: #1a365d; border-radius: 2px; }
+    .tpl-classic .r-skill-name { min-width: 110px; color: #333; }
+
+    /* ── TEMPLATE 2: Modern ── */
+    .resume-paper.tpl-modern { display: grid; grid-template-columns: 220px 1fr; min-height: 1123px; }
+    .tpl-modern .r-left { background: #1a0533; color: white; padding: 36px 24px; display: flex; flex-direction: column; gap: 24px; }
+    .tpl-modern .r-right { padding: 36px 32px; }
+    .tpl-modern .r-avatar { width: 80px; height: 80px; border-radius: 50%; background: rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 800; margin-bottom: 12px; overflow: hidden; border: 2px solid rgba(255,255,255,.3); }
+    .tpl-modern .r-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .tpl-modern .r-name { font-size: 1.3rem; font-weight: 800; font-family: 'Segoe UI', sans-serif; margin-bottom: 4px; }
+    .tpl-modern .r-title { font-size: .82rem; color: rgba(255,255,255,.7); }
+    .tpl-modern .r-left-section { border-top: 1px solid rgba(255,255,255,.15); padding-top: 16px; }
+    .tpl-modern .r-left-title { font-size: .65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,.5); margin-bottom: 10px; font-family: 'Segoe UI', sans-serif; }
+    .tpl-modern .r-contact-item { font-size: .75rem; color: rgba(255,255,255,.75); margin-bottom: 6px; word-break: break-all; font-family: 'Segoe UI', sans-serif; }
+    .tpl-modern .r-skill-row { margin-bottom: 8px; }
+    .tpl-modern .r-skill-label { display: flex; justify-content: space-between; font-size: .75rem; color: rgba(255,255,255,.8); margin-bottom: 3px; font-family: 'Segoe UI', sans-serif; }
+    .tpl-modern .r-skill-track { height: 4px; background: rgba(255,255,255,.15); border-radius: 2px; overflow: hidden; }
+    .tpl-modern .r-skill-fill { height: 100%; background: #a855f7; border-radius: 2px; }
+    .tpl-modern .r-right-title { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #6c63ff; margin-bottom: 12px; padding-bottom: 4px; border-bottom: 2px solid #6c63ff; font-family: 'Segoe UI', sans-serif; }
+    .tpl-modern .r-right-section { margin-bottom: 22px; }
+    .tpl-modern .r-item-title { font-size: .88rem; font-weight: 700; color: #1a202c; font-family: 'Segoe UI', sans-serif; }
+    .tpl-modern .r-item-sub { font-size: .78rem; color: #6c63ff; margin-bottom: 3px; font-family: 'Segoe UI', sans-serif; }
+    .tpl-modern .r-item-desc { font-size: .8rem; color: #444; line-height: 1.6; margin-top: 2px; }
+    .tpl-modern .r-item { margin-bottom: 14px; }
+    .tpl-modern .r-bio { font-size: .85rem; line-height: 1.7; color: #444; }
+    .tpl-modern .r-cert-item { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; font-size: .8rem; }
+    .tpl-modern .r-cert-dot { width: 8px; height: 8px; border-radius: 50%; background: #6c63ff; flex-shrink: 0; margin-top: 4px; }
+    .tpl-modern .r-cert-text strong { display: block; color: #1a202c; font-family: 'Segoe UI', sans-serif; }
+    .tpl-modern .r-cert-text span { color: #555; }
+
+    /* ── TEMPLATE 3: Minimal ── */
+    .resume-paper.tpl-minimal { padding: 52px; }
+    .tpl-minimal .r-header { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: start; margin-bottom: 32px; }
+    .tpl-minimal .r-name { font-size: 2.2rem; font-weight: 700; color: #111; line-height: 1; margin-bottom: 6px; font-family: 'Segoe UI', sans-serif; }
+    .tpl-minimal .r-title { font-size: .9rem; color: #f7971e; font-weight: 600; font-family: 'Segoe UI', sans-serif; margin-bottom: 8px; }
+    .tpl-minimal .r-contact { display: flex; flex-direction: column; gap: 3px; text-align: right; }
+    .tpl-minimal .r-contact-item { font-size: .78rem; color: #555; font-family: 'Segoe UI', sans-serif; }
+    .tpl-minimal .r-divider { height: 2px; background: #111; margin-bottom: 24px; }
+    .tpl-minimal .r-section { display: grid; grid-template-columns: 120px 1fr; gap: 1rem; margin-bottom: 20px; }
+    .tpl-minimal .r-section-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #f7971e; padding-top: 2px; font-family: 'Segoe UI', sans-serif; }
+    .tpl-minimal .r-item { margin-bottom: 12px; }
+    .tpl-minimal .r-item-title { font-size: .88rem; font-weight: 700; color: #111; font-family: 'Segoe UI', sans-serif; }
+    .tpl-minimal .r-item-sub { font-size: .8rem; color: #777; margin-bottom: 2px; font-family: 'Segoe UI', sans-serif; }
+    .tpl-minimal .r-item-desc { font-size: .8rem; color: #444; line-height: 1.6; }
+    .tpl-minimal .r-skills-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tpl-minimal .r-skill-chip { background: #f5f5f5; color: #333; padding: 3px 10px; border-radius: 999px; font-size: .75rem; font-family: 'Segoe UI', sans-serif; border: 1px solid #e0e0e0; }
+    .tpl-minimal .r-bio { font-size: .85rem; line-height: 1.7; color: #444; }
+
+    @media print {
+      body { background: white; }
+      .header, .sidebar, .preview-controls { display: none !important; }
+      .preview-area { background: white; padding: 0; }
+      .resume-paper { box-shadow: none; }
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+      .resume-paper { width: 100%; }
+      .resume-paper.tpl-modern { grid-template-columns: 160px 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <a href="../index.html" class="back-link">← Back</a>
+    <div>
+      <h1>📄 Online Resume Builder</h1>
+      <p>Generate a professional resume from your portfolio data</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-secondary" onclick="window.print()">🖨️ Print / Save PDF</button>
+      <button class="btn btn-primary" onclick="downloadHTML()">⬇️ Download HTML</button>
+      <a href="../dashboard/index.html" class="btn btn-secondary">⚙️ Dashboard</a>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="sidebar">
+      <div class="control-group">
+        <label>Template</label>
+        <div class="template-options">
+          <div class="template-opt active" onclick="setTemplate('classic', this)">
+            <div class="tpl-thumb" style="background:linear-gradient(135deg,#1a365d,#2d6a9f)"></div>
+            <div class="tpl-info"><strong>Classic</strong><span>Traditional professional</span></div>
+          </div>
+          <div class="template-opt" onclick="setTemplate('modern', this)">
+            <div class="tpl-thumb" style="background:linear-gradient(135deg,#1a0533,#6c63ff)"></div>
+            <div class="tpl-info"><strong>Modern</strong><span>Two-column with sidebar</span></div>
+          </div>
+          <div class="template-opt" onclick="setTemplate('minimal', this)">
+            <div class="tpl-thumb" style="background:linear-gradient(135deg,#f7971e,#ffd200)"></div>
+            <div class="tpl-info"><strong>Minimal</strong><span>Clean & typography-first</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Sections to Include</label>
+        <div class="section-toggles" id="sectionToggles"></div>
+      </div>
+
+      <div class="control-group">
+        <label>Custom Portfolio URL (for QR)</label>
+        <input id="customUrl" placeholder="https://yourportfolio.com" />
+      </div>
+
+      <button class="btn btn-primary" onclick="buildResume()" style="width:100%;justify-content:center">🔄 Rebuild Resume</button>
+    </div>
+
+    <div class="preview-area" id="previewArea">
+      <div class="resume-paper tpl-classic" id="resumePaper"></div>
+    </div>
+  </div>
+
+  <script src="../assets/js/portfolio-store.js"></script>
+  <script>
+    let currentTemplate = 'classic';
+    const toggles = { bio: true, experience: true, education: true, skills: true, certificates: true };
+
+    const SECTION_LABELS = { bio: 'Summary / Bio', experience: 'Experience', education: 'Education', skills: 'Skills', certificates: 'Certificates' };
+
+    function initToggles() {
+      document.getElementById('sectionToggles').innerHTML = Object.entries(SECTION_LABELS).map(([k, v]) => `
+        <div class="toggle-item">
+          <span class="toggle-label">${v}</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggle-${k}" ${toggles[k]?'checked':''} onchange="toggles['${k}']=this.checked;buildResume()" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>`).join('');
+    }
+
+    function setTemplate(name, el) {
+      currentTemplate = name;
+      document.querySelectorAll('.template-opt').forEach(o => o.classList.remove('active'));
+      el.classList.add('active');
+      buildResume();
+    }
+
+    function buildResume() {
+      const data = PortfolioStore.get();
+      const p = data.profile || {};
+      const social = data.social || {};
+      const paper = document.getElementById('resumePaper');
+      paper.className = `resume-paper tpl-${currentTemplate}`;
+
+      if (currentTemplate === 'classic') paper.innerHTML = buildClassic(data, p, social);
+      else if (currentTemplate === 'modern') paper.innerHTML = buildModern(data, p, social);
+      else paper.innerHTML = buildMinimal(data, p, social);
+    }
+
+    function contactLine(p, social) {
+      return [p.email, p.phone, p.location, social.linkedin ? 'LinkedIn' : '', social.github ? 'GitHub' : ''].filter(Boolean);
+    }
+
+    function buildClassic(data, p, social) {
+      const { experience = [], education = [], skills = [], certificates = [] } = data;
+      const cats = [...new Set(skills.map(s => s.category))];
+      return `
+        <div class="r-header">
+          <div class="r-name">${p.name || 'Your Name'}</div>
+          <div class="r-title">${p.title || 'Professional Title'}</div>
+          <div class="r-contact">
+            ${[p.email,p.phone,p.location,social.linkedin,social.github].filter(Boolean).map(c=>`<span>${c}</span>`).join('')}
+          </div>
+        </div>
+        ${toggles.bio && p.bio ? `<div class="r-section"><div class="r-section-title">Professional Summary</div><div class="r-bio">${p.bio}</div></div>` : ''}
+        ${toggles.experience && experience.length ? `<div class="r-section"><div class="r-section-title">Experience</div>${experience.map(x=>`<div class="r-item"><div class="r-item-title">${x.role}</div><div class="r-item-sub">${x.company} · ${x.duration || ''}</div>${x.description?`<div class="r-item-desc">${x.description}</div>`:''}</div>`).join('')}</div>` : ''}
+        ${toggles.education && education.length ? `<div class="r-section"><div class="r-section-title">Education</div>${education.map(e=>`<div class="r-item"><div class="r-item-title">${e.degree}</div><div class="r-item-sub">${e.institution} · ${e.year || ''}${e.gpa?' · GPA '+e.gpa:''}</div></div>`).join('')}</div>` : ''}
+        ${toggles.skills && skills.length ? `<div class="r-section"><div class="r-section-title">Skills</div><div class="r-skills-grid">${skills.map(s=>`<div class="r-skill-item"><span class="r-skill-name">${s.name}</span><div class="r-skill-bar"><div class="r-skill-fill" style="width:${s.pct}%"></div></div></div>`).join('')}</div></div>` : ''}
+        ${toggles.certificates && certificates.length ? `<div class="r-section"><div class="r-section-title">Certifications</div>${certificates.map(c=>`<div class="r-item"><div class="r-item-title">${c.name}</div><div class="r-item-sub">${c.issuer} · ${c.date || ''}</div></div>`).join('')}</div>` : ''}
+      `;
+    }
+
+    function buildModern(data, p, social) {
+      const { experience = [], education = [], skills = [], certificates = [] } = data;
+      const initials = (p.name||'??').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+      return `
+        <div class="r-left">
+          <div>
+            <div class="r-avatar">${p.photo?`<img src="${p.photo}" alt="">`:`${initials}`}</div>
+            <div class="r-name">${p.name || 'Your Name'}</div>
+            <div class="r-title">${p.title || ''}</div>
+          </div>
+          <div class="r-left-section">
+            <div class="r-left-title">Contact</div>
+            ${[p.email,p.phone,p.location].filter(Boolean).map(c=>`<div class="r-contact-item">${c}</div>`).join('')}
+            ${social.linkedin?`<div class="r-contact-item">LinkedIn</div>`:''}
+            ${social.github?`<div class="r-contact-item">GitHub</div>`:''}
+          </div>
+          ${toggles.skills && skills.length ? `<div class="r-left-section"><div class="r-left-title">Skills</div>${skills.slice(0,8).map(s=>`<div class="r-skill-row"><div class="r-skill-label"><span>${s.name}</span><span>${s.pct}%</span></div><div class="r-skill-track"><div class="r-skill-fill" style="width:${s.pct}%"></div></div></div>`).join('')}</div>` : ''}
+        </div>
+        <div class="r-right">
+          ${toggles.bio && p.bio ? `<div class="r-right-section"><div class="r-right-title">About</div><div class="r-bio">${p.bio}</div></div>` : ''}
+          ${toggles.experience && experience.length ? `<div class="r-right-section"><div class="r-right-title">Experience</div>${experience.map(x=>`<div class="r-item"><div class="r-item-title">${x.role}</div><div class="r-item-sub">${x.company} · ${x.duration||''}</div>${x.description?`<div class="r-item-desc">${x.description}</div>`:''}</div>`).join('')}</div>` : ''}
+          ${toggles.education && education.length ? `<div class="r-right-section"><div class="r-right-title">Education</div>${education.map(e=>`<div class="r-item"><div class="r-item-title">${e.degree}</div><div class="r-item-sub">${e.institution} · ${e.year||''}${e.gpa?' · GPA '+e.gpa:''}</div></div>`).join('')}</div>` : ''}
+          ${toggles.certificates && certificates.length ? `<div class="r-right-section"><div class="r-right-title">Certifications</div>${certificates.map(c=>`<div class="r-cert-item"><div class="r-cert-dot"></div><div class="r-cert-text"><strong>${c.name}</strong><span>${c.issuer} · ${c.date||''}</span></div></div>`).join('')}</div>` : ''}
+        </div>`;
+    }
+
+    function buildMinimal(data, p, social) {
+      const { experience = [], education = [], skills = [], certificates = [] } = data;
+      return `
+        <div class="r-header">
+          <div>
+            <div class="r-name">${p.name || 'Your Name'}</div>
+            <div class="r-title">${p.title || ''}</div>
+          </div>
+          <div class="r-contact">
+            ${[p.email,p.phone,p.location].filter(Boolean).map(c=>`<div class="r-contact-item">${c}</div>`).join('')}
+          </div>
+        </div>
+        <div class="r-divider"></div>
+        ${toggles.bio && p.bio ? `<div class="r-section"><div class="r-section-label">About</div><div><div class="r-bio">${p.bio}</div></div></div>` : ''}
+        ${toggles.experience && experience.length ? `<div class="r-section"><div class="r-section-label">Experience</div><div>${experience.map(x=>`<div class="r-item"><div class="r-item-title">${x.role}</div><div class="r-item-sub">${x.company} · ${x.duration||''}</div>${x.description?`<div class="r-item-desc">${x.description}</div>`:''}</div>`).join('')}</div></div>` : ''}
+        ${toggles.education && education.length ? `<div class="r-section"><div class="r-section-label">Education</div><div>${education.map(e=>`<div class="r-item"><div class="r-item-title">${e.degree}</div><div class="r-item-sub">${e.institution} · ${e.year||''}</div></div>`).join('')}</div></div>` : ''}
+        ${toggles.skills && skills.length ? `<div class="r-section"><div class="r-section-label">Skills</div><div class="r-skills-wrap">${skills.map(s=>`<span class="r-skill-chip">${s.name}</span>`).join('')}</div></div>` : ''}
+        ${toggles.certificates && certificates.length ? `<div class="r-section"><div class="r-section-label">Certs</div><div>${certificates.map(c=>`<div class="r-item"><div class="r-item-title">${c.name}</div><div class="r-item-sub">${c.issuer} · ${c.date||''}</div></div>`).join('')}</div></div>` : ''}`;
+    }
+
+    function downloadHTML() {
+      const paper = document.getElementById('resumePaper');
+      const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Resume</title><style>${document.querySelector('style').textContent}</style></head><body style="background:white;padding:20px">${paper.outerHTML}</body></html>`;
+      const a = document.createElement('a');
+      a.href = 'data:text/html,' + encodeURIComponent(html);
+      a.download = 'resume.html'; a.click();
+    }
+
+    initToggles();
+    buildResume();
+  </script>
+</body>
+</html>

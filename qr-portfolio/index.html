@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Code — Portfolio Pack</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0f; --surface: #13131a; --surface2: #1c1c26; --border: #2a2a3d;
+      --text: #e8e8f0; --muted: #8888aa; --accent: #f7971e;
+    }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 2rem 1.5rem; gap: 2rem; }
+
+    .header { text-align: center; }
+    .header h1 { font-size: 1.8rem; font-weight: 800; margin-bottom: .5rem; }
+    .header p { color: var(--muted); font-size: .95rem; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; width: 100%; max-width: 500px; display: flex; flex-direction: column; gap: 1.25rem; }
+
+    label { font-size: .75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; display: block; margin-bottom: .4rem; }
+    input, select { width: 100%; background: var(--surface2); border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: .65rem .9rem; font-size: .9rem; outline: none; transition: border-color .2s; font-family: inherit; }
+    input:focus, select:focus { border-color: var(--accent); }
+
+    .color-row { display: flex; gap: 1rem; }
+    .color-group { flex: 1; }
+    input[type="color"] { height: 40px; cursor: pointer; padding: .1rem .3rem; }
+
+    .qr-output { background: white; border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; width: 100%; max-width: 500px; }
+    .qr-canvas-wrap { position: relative; }
+    .qr-label-overlay { position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); background: white; padding: 2px 12px; border-radius: 999px; font-size: .72rem; font-weight: 700; color: #111; font-family: 'Segoe UI', sans-serif; white-space: nowrap; border: 1px solid #e0e0e0; }
+    .qr-name { font-size: 1rem; font-weight: 700; color: #111; font-family: 'Segoe UI', sans-serif; }
+    .qr-title { font-size: .82rem; color: #555; font-family: 'Segoe UI', sans-serif; }
+    .qr-url-text { font-size: .72rem; color: #888; font-family: monospace; word-break: break-all; text-align: center; }
+
+    .actions { display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center; width: 100%; max-width: 500px; }
+    .btn { padding: .75rem 1.5rem; border-radius: 8px; font-size: .9rem; font-weight: 600; cursor: pointer; transition: all .2s; border: none; font-family: inherit; flex: 1; min-width: 140px; display: flex; align-items: center; justify-content: center; gap: .4rem; }
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-primary:hover { opacity: .9; transform: translateY(-1px); }
+    .btn-secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    .share-row { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: center; width: 100%; max-width: 500px; }
+    .share-btn { display: flex; align-items: center; gap: .4rem; padding: .5rem 1rem; border-radius: 6px; font-size: .8rem; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text); transition: all .2s; text-decoration: none; }
+    .share-btn:hover { background: var(--surface2); }
+
+    a.back { color: var(--muted); text-decoration: none; font-size: .85rem; }
+    a.back:hover { color: var(--text); }
+
+    .error { background: rgba(255,100,100,.1); border: 1px solid rgba(255,100,100,.3); color: #ff7b72; padding: .75rem 1rem; border-radius: 8px; font-size: .85rem; display: none; }
+  </style>
+</head>
+<body>
+
+  <a href="../index.html" class="back">← Back to Portfolio Pack</a>
+
+  <div class="header">
+    <h1>📱 QR Code Portfolio</h1>
+    <p>Generate a QR code that links to your portfolio — perfect for business cards, presentations, and LinkedIn.</p>
+  </div>
+
+  <div class="card">
+    <div>
+      <label>Portfolio URL</label>
+      <input type="url" id="qrUrl" placeholder="https://yourportfolio.com" />
+    </div>
+    <div>
+      <label>Your Name (shown below QR)</label>
+      <input type="text" id="qrName" placeholder="Alex Chen" />
+    </div>
+    <div>
+      <label>Your Title</label>
+      <input type="text" id="qrTitle" placeholder="Full-Stack Developer" />
+    </div>
+    <div class="color-row">
+      <div class="color-group">
+        <label>QR Color</label>
+        <input type="color" id="qrColor" value="#000000" />
+      </div>
+      <div class="color-group">
+        <label>Background</label>
+        <input type="color" id="bgColor" value="#ffffff" />
+      </div>
+      <div class="color-group">
+        <label>Size</label>
+        <select id="qrSize">
+          <option value="200">Small (200px)</option>
+          <option value="280" selected>Medium (280px)</option>
+          <option value="360">Large (360px)</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="generateQR()">⚡ Generate QR Code</button>
+    <div class="error" id="errorMsg">Please enter a valid URL.</div>
+  </div>
+
+  <div class="qr-output" id="qrOutput" style="display:none">
+    <div class="qr-canvas-wrap">
+      <canvas id="qrCanvas"></canvas>
+      <span class="qr-label-overlay" id="qrLabelOverlay">Portfolio</span>
+    </div>
+    <div class="qr-name" id="qrNameDisplay"></div>
+    <div class="qr-title" id="qrTitleDisplay"></div>
+    <div class="qr-url-text" id="qrUrlDisplay"></div>
+  </div>
+
+  <div class="actions" id="downloadActions" style="display:none">
+    <button class="btn btn-primary" onclick="downloadQR()">⬇️ Download PNG</button>
+    <button class="btn btn-secondary" onclick="copyUrl()">📋 Copy URL</button>
+    <button class="btn btn-secondary" onclick="printQR()">🖨️ Print</button>
+  </div>
+
+  <div class="share-row" id="shareRow" style="display:none">
+    <span style="font-size:.78rem;color:var(--muted);width:100%;text-align:center">Share your QR</span>
+    <a class="share-btn" id="linkedinShare" href="#" target="_blank">💼 LinkedIn</a>
+    <a class="share-btn" id="twitterShare" href="#" target="_blank">𝕏 Twitter</a>
+    <a class="share-btn" id="facebookShare" href="#" target="_blank">👤 Facebook</a>
+    <a class="share-btn" id="telegramShare" href="#" target="_blank">✈️ Telegram</a>
+  </div>
+
+  <script src="../assets/js/portfolio-store.js"></script>
+  <script>
+    // Prefill from portfolio data
+    const data = PortfolioStore.get();
+    const p = data.profile || {};
+    const settings = data.settings || {};
+    document.getElementById('qrName').value = p.name || '';
+    document.getElementById('qrTitle').value = p.title || '';
+    document.getElementById('qrUrl').value = settings.portfolioUrl || window.location.origin + '/../developer/index.html';
+
+    function generateQR() {
+      const url = document.getElementById('qrUrl').value.trim();
+      const errEl = document.getElementById('errorMsg');
+      if (!url || !url.startsWith('http')) {
+        errEl.style.display = 'block'; return;
+      }
+      errEl.style.display = 'none';
+
+      const size = parseInt(document.getElementById('qrSize').value);
+      const dark = document.getElementById('qrColor').value;
+      const light = document.getElementById('bgColor').value;
+
+      QRCode.toCanvas(document.getElementById('qrCanvas'), url, {
+        width: size, margin: 2, color: { dark, light }
+      }, err => {
+        if (err) { errEl.textContent = 'Error generating QR: ' + err.message; errEl.style.display = 'block'; return; }
+        const name = document.getElementById('qrName').value;
+        const title = document.getElementById('qrTitle').value;
+        document.getElementById('qrNameDisplay').textContent = name;
+        document.getElementById('qrTitleDisplay').textContent = title;
+        document.getElementById('qrUrlDisplay').textContent = url.length > 60 ? url.slice(0,57)+'…' : url;
+        document.getElementById('qrLabelOverlay').textContent = name || 'Portfolio';
+        document.getElementById('qrOutput').style.display = 'flex';
+        document.getElementById('downloadActions').style.display = 'flex';
+        document.getElementById('shareRow').style.display = 'flex';
+
+        // Share links
+        const enc = encodeURIComponent(url);
+        const nameEnc = encodeURIComponent((name ? name + "'s Portfolio: " : '') + url);
+        document.getElementById('linkedinShare').href = `https://www.linkedin.com/sharing/share-offsite/?url=${enc}`;
+        document.getElementById('twitterShare').href = `https://twitter.com/intent/tweet?text=${nameEnc}`;
+        document.getElementById('facebookShare').href = `https://www.facebook.com/sharer/sharer.php?u=${enc}`;
+        document.getElementById('telegramShare').href = `https://t.me/share/url?url=${enc}&text=${nameEnc}`;
+      });
+    }
+
+    function downloadQR() {
+      const canvas = document.getElementById('qrCanvas');
+      const name = document.getElementById('qrName').value.replace(/[^a-z0-9]/gi,'_') || 'portfolio';
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = `${name}_qr.png`; a.click();
+    }
+
+    function copyUrl() {
+      const url = document.getElementById('qrUrl').value;
+      navigator.clipboard.writeText(url).then(() => alert('URL copied to clipboard!')).catch(() => alert(url));
+    }
+
+    function printQR() {
+      const canvas = document.getElementById('qrCanvas');
+      const name = document.getElementById('qrNameDisplay').textContent;
+      const title = document.getElementById('qrTitleDisplay').textContent;
+      const url = document.getElementById('qrUrlDisplay').textContent;
+      const win = window.open('', '_blank');
+      win.document.write(`<html><head><title>Portfolio QR</title></head><body style="display:flex;flex-direction:column;align-items:center;font-family:sans-serif;padding:40px"><img src="${canvas.toDataURL()}" /><h2 style="margin-top:16px">${name}</h2><p>${title}</p><p style="font-size:12px;color:#888">${url}</p></body></html>`);
+      win.document.close(); win.print();
+    }
+  </script>
+</body>
+</html>

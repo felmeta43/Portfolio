@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <a href="#" class="sidebar-logo">
+    <div class="logo-icon">P</div>
+    <span>Dashboard</span>
+  </a>
+
+  <nav class="sidebar-nav" role="navigation">
+    <div class="nav-group-label">Overview</div>
+    <button class="nav-item active" data-section="overview" onclick="showSection('overview', this)">
+      <span class="nav-icon">📊</span> Overview
+    </button>
+
+    <div class="nav-group-label">Content</div>
+    <button class="nav-item" data-section="profile" onclick="showSection('profile', this)">
+      <span class="nav-icon">👤</span> Profile
+    </button>
+    <button class="nav-item" data-section="projects" onclick="showSection('projects', this)">
+      <span class="nav-icon">📁</span> Projects
+    </button>
+    <button class="nav-item" data-section="skills" onclick="showSection('skills', this)">
+      <span class="nav-icon">⚡</span> Skills
+    </button>
+    <button class="nav-item" data-section="education" onclick="showSection('education', this)">
+      <span class="nav-icon">🎓</span> Education
+    </button>
+    <button class="nav-item" data-section="experience" onclick="showSection('experience', this)">
+      <span class="nav-icon">💼</span> Experience
+    </button>
+    <button class="nav-item" data-section="certificates" onclick="showSection('certificates', this)">
+      <span class="nav-icon">🏆</span> Certificates
+    </button>
+
+    <div class="nav-group-label">Engagement</div>
+    <button class="nav-item" data-section="testimonials" onclick="showSection('testimonials', this)">
+      <span class="nav-icon">⭐</span> Testimonials
+      <span class="nav-badge" id="pendingBadge" style="display:none">0</span>
+    </button>
+    <button class="nav-item" data-section="social" onclick="showSection('social', this)">
+      <span class="nav-icon">🔗</span> Social Links
+    </button>
+
+    <div class="nav-group-label">System</div>
+    <button class="nav-item" data-section="settings" onclick="showSection('settings', this)">
+      <span class="nav-icon">⚙️</span> Settings
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-info">
+      <div class="user-avatar" id="sidebarAvatar">A</div>
+      <div>
+        <div class="user-name" id="sidebarName">Admin</div>
+        <div class="user-role">Portfolio Owner</div>
+      </div>
+    </div>
+    <a href="../developer/index.html" target="_blank" class="btn-sidebar-action">
+      <span>🌐</span> View Portfolio
+    </a>
+    <a href="../analytics/index.html" target="_blank" class="btn-sidebar-action">
+      <span>📈</span> Analytics
+    </a>
+    <button class="btn-sidebar-action btn-logout" onclick="logout()">
+      <span>🚪</span> Logout
+    </button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Toggle menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+    </button>
+    <div>
+      <div class="topbar-title" id="topbarTitle">Overview</div>
+      <div class="topbar-sub" id="topbarSub">Welcome back to your dashboard</div>
+    </div>
+    <div class="topbar-actions">
+      <a href="../developer/index.html" target="_blank" class="btn-view-portfolio">🌐 View Portfolio</a>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- OVERVIEW -->
+    <div class="section-page active" id="section-overview">
+      <div class="stats-row" id="overviewStats"></div>
+      <div id="overviewQuickLinks" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;"></div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="section-page" id="section-profile">
+      <div class="profile-grid">
+        <div class="photo-upload-area">
+          <div class="photo-preview" id="photoPreview" onclick="document.getElementById('photoInput').click()">
+            <span id="photoInitials">AC</span>
+          </div>
+          <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhotoUpload(this)" />
+          <button class="btn-photo" onclick="document.getElementById('photoInput').click()">📷 Upload Photo</button>
+          <button class="btn-photo" onclick="removePhoto()">🗑 Remove</button>
+        </div>
+        <div class="form-grid">
+          <div class="form-group"><label>Full Name</label><input id="pf-name" placeholder="John Doe" /></div>
+          <div class="form-group"><label>Professional Title</label><input id="pf-title" placeholder="Full-Stack Developer" /></div>
+          <div class="form-group"><label>Email</label><input id="pf-email" type="email" placeholder="john@example.com" /></div>
+          <div class="form-group"><label>Phone</label><input id="pf-phone" placeholder="+1 (555) 000-0000" /></div>
+          <div class="form-group"><label>Location</label><input id="pf-location" placeholder="San Francisco, CA" /></div>
+          <div class="form-group"><label>Website</label><input id="pf-website" placeholder="https://yoursite.com" /></div>
+          <div class="form-group full"><label>Bio <span id="bioCount" class="char-count">0 / 300</span></label>
+            <textarea id="pf-bio" rows="4" maxlength="300" placeholder="Tell visitors about yourself..." oninput="document.getElementById('bioCount').textContent=this.value.length+' / 300'"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="save-bar">
+        <span class="save-hint">Changes save to your portfolio instantly.</span>
+        <div class="save-actions">
+          <button class="btn-reset" onclick="loadProfileForm()">↩ Reset</button>
+          <button class="btn-save" onclick="saveProfile()">💾 Save Profile</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="section-page" id="section-projects">
+      <div class="section-header">
+        <h2>Projects</h2>
+        <button class="btn-add" onclick="openProjectModal()">+ Add Project</button>
+      </div>
+      <div class="items-list" id="projectsList"></div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="section-page" id="section-skills">
+      <div class="section-header">
+        <h2>Skills</h2>
+        <button class="btn-add" onclick="openSkillModal()">+ Add Skill</button>
+      </div>
+      <div class="items-list" id="skillsList"></div>
+    </div>
+
+    <!-- EDUCATION -->
+    <div class="section-page" id="section-education">
+      <div class="section-header">
+        <h2>Education</h2>
+        <button class="btn-add" onclick="openEduModal()">+ Add Education</button>
+      </div>
+      <div class="items-list" id="educationList"></div>
+    </div>
+
+    <!-- EXPERIENCE -->
+    <div class="section-page" id="section-experience">
+      <div class="section-header">
+        <h2>Experience</h2>
+        <button class="btn-add" onclick="openExpModal()">+ Add Experience</button>
+      </div>
+      <div class="items-list" id="experienceList"></div>
+    </div>
+
+    <!-- CERTIFICATES -->
+    <div class="section-page" id="section-certificates">
+      <div class="section-header">
+        <h2>Certificates</h2>
+        <button class="btn-add" onclick="openCertModal()">+ Add Certificate</button>
+      </div>
+      <div class="items-list" id="certificatesList"></div>
+    </div>
+
+    <!-- TESTIMONIALS -->
+    <div class="section-page" id="section-testimonials">
+      <div class="section-header"><h2>Testimonials</h2></div>
+      <div class="testi-tabs">
+        <button class="testi-tab active" onclick="showTestiTab('pending', this)">Pending</button>
+        <button class="testi-tab" onclick="showTestiTab('approved', this)">Approved</button>
+      </div>
+      <div id="testiContent"></div>
+    </div>
+
+    <!-- SOCIAL LINKS -->
+    <div class="section-page" id="section-social">
+      <div class="section-header"><h2>Social Media Links</h2></div>
+      <div class="social-grid" id="socialGrid"></div>
+      <div class="save-bar">
+        <span class="save-hint">Links appear on your portfolio page.</span>
+        <div class="save-actions">
+          <button class="btn-save" onclick="saveSocial()">💾 Save Links</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="section-page" id="section-settings">
+      <div class="settings-grid">
+        <div class="settings-card">
+          <h3>🎨 Theme</h3>
+          <div class="theme-options">
+            <div class="theme-opt" id="opt-dark" onclick="setThemePref('dark', this)">🌙 Dark</div>
+            <div class="theme-opt" id="opt-light" onclick="setThemePref('light', this)">☀️ Light</div>
+          </div>
+        </div>
+        <div class="settings-card">
+          <h3>🌐 Language</h3>
+          <div class="lang-options">
+            <div class="lang-opt" id="lang-en" onclick="setLangPref('en', this)">
+              <span class="lang-flag">🇺🇸</span><div class="lang-info"><strong>English</strong><span>Default language</span></div>
+            </div>
+            <div class="lang-opt" id="lang-am" onclick="setLangPref('am', this)">
+              <span class="lang-flag">🇪🇹</span><div class="lang-info"><strong>አማርኛ</strong><span>Amharic</span></div>
+            </div>
+            <div class="lang-opt" id="lang-om" onclick="setLangPref('om', this)">
+              <span class="lang-flag">🇪🇹</span><div class="lang-info"><strong>Afaan Oromo</strong><span>Oromoo</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="settings-card">
+          <h3>🔑 Change Password</h3>
+          <div style="display:flex;flex-direction:column;gap:.75rem">
+            <div class="form-group"><label>New Password</label><input type="password" id="newPass" placeholder="••••••••" /></div>
+            <div class="form-group"><label>Confirm Password</label><input type="password" id="confirmPass" placeholder="••••••••" /></div>
+            <button class="btn-save" onclick="changePassword()" style="align-self:flex-start">Update Password</button>
+          </div>
+        </div>
+        <div class="settings-card">
+          <h3>📦 Data Management</h3>
+          <div class="data-actions">
+            <button class="btn-data" onclick="exportData()">📥 Export Portfolio Data</button>
+            <button class="btn-data" onclick="document.getElementById('importFile').click()">📤 Import Portfolio Data</button>
+            <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(this)" />
+            <button class="btn-data btn-danger" onclick="resetData()">🗑 Reset All Data</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- ── MODALS ── -->
+
+<!-- Project Modal -->
+<div class="modal-overlay" id="projectModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="projectModalTitle">Add Project</span>
+      <button class="modal-close" onclick="closeModal('projectModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="proj-id" />
+      <div class="form-group"><label>Project Title *</label><input id="proj-title" placeholder="My Awesome Project" required /></div>
+      <div class="form-group"><label>Description *</label><textarea id="proj-desc" rows="3" placeholder="What does this project do?"></textarea></div>
+      <div class="form-group"><label>Technologies (comma-separated)</label><input id="proj-tech" placeholder="React, Node.js, PostgreSQL" /></div>
+      <div class="form-group"><label>GitHub URL</label><input id="proj-github" placeholder="https://github.com/..." /></div>
+      <div class="form-group"><label>Live Demo URL</label><input id="proj-demo" placeholder="https://demo.example.com" /></div>
+      <label style="display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.85rem;text-transform:none;letter-spacing:0">
+        <input type="checkbox" id="proj-featured" /> Mark as featured project
+      </label>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('projectModal')">Cancel</button>
+      <button class="btn-confirm" onclick="saveProject()">Save Project</button>
+    </div>
+  </div>
+</div>
+
+<!-- Skill Modal -->
+<div class="modal-overlay" id="skillModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="skillModalTitle">Add Skill</span>
+      <button class="modal-close" onclick="closeModal('skillModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="skill-id" />
+      <div class="form-group"><label>Skill Name *</label><input id="skill-name" placeholder="React / Next.js" /></div>
+      <div class="form-group"><label>Category</label>
+        <select id="skill-category"><option>Frontend</option><option>Backend</option><option>Cloud & DevOps</option><option>Mobile</option><option>Design</option><option>Other</option></select>
+      </div>
+      <div class="form-group">
+        <label>Proficiency: <span id="skillPctDisplay" style="color:var(--accent);font-weight:700">80%</span></label>
+        <input type="range" id="skill-pct" min="10" max="100" value="80" oninput="document.getElementById('skillPctDisplay').textContent=this.value+'%'" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('skillModal')">Cancel</button>
+      <button class="btn-confirm" onclick="saveSkill()">Save Skill</button>
+    </div>
+  </div>
+</div>
+
+<!-- Education Modal -->
+<div class="modal-overlay" id="eduModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="eduModalTitle">Add Education</span>
+      <button class="modal-close" onclick="closeModal('eduModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edu-id" />
+      <div class="form-group"><label>Degree / Qualification *</label><input id="edu-degree" placeholder="B.S. Computer Science" /></div>
+      <div class="form-group"><label>Institution *</label><input id="edu-institution" placeholder="University of Technology" /></div>
+      <div class="form-group"><label>Year / Period</label><input id="edu-year" placeholder="2018 – 2022" /></div>
+      <div class="form-group"><label>GPA (optional)</label><input id="edu-gpa" placeholder="3.8 / 4.0" /></div>
+      <div class="form-group"><label>Description</label><textarea id="edu-desc" rows="3" placeholder="Key achievements, activities, relevant coursework..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('eduModal')">Cancel</button>
+      <button class="btn-confirm" onclick="saveEducation()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Experience Modal -->
+<div class="modal-overlay" id="expModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="expModalTitle">Add Experience</span>
+      <button class="modal-close" onclick="closeModal('expModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="exp-id" />
+      <div class="form-group"><label>Job Title / Role *</label><input id="exp-role" placeholder="Senior Software Engineer" /></div>
+      <div class="form-group"><label>Company *</label><input id="exp-company" placeholder="Awesome Company Inc." /></div>
+      <div class="form-group"><label>Duration</label><input id="exp-duration" placeholder="Jan 2022 – Present" /></div>
+      <div class="form-group"><label>Description</label><textarea id="exp-desc" rows="4" placeholder="Key responsibilities, achievements, technologies used..."></textarea></div>
+      <label style="display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.85rem;text-transform:none;letter-spacing:0">
+        <input type="checkbox" id="exp-current" /> I currently work here
+      </label>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('expModal')">Cancel</button>
+      <button class="btn-confirm" onclick="saveExperience()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Certificate Modal -->
+<div class="modal-overlay" id="certModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="certModalTitle">Add Certificate</span>
+      <button class="modal-close" onclick="closeModal('certModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="cert-id" />
+      <div class="form-group"><label>Certificate Name *</label><input id="cert-name" placeholder="AWS Certified Solutions Architect" /></div>
+      <div class="form-group"><label>Issuing Organization *</label><input id="cert-issuer" placeholder="Amazon Web Services" /></div>
+      <div class="form-group"><label>Date Issued</label><input id="cert-date" placeholder="2023" /></div>
+      <div class="form-group"><label>Credential URL</label><input id="cert-url" placeholder="https://credential.example.com/..." /></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('certModal')">Cancel</button>
+      <button class="btn-confirm" onclick="saveCertificate()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="../assets/js/portfolio-store.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
