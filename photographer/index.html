@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elena Vasquez — Photography</title>
+  <meta name="description" content="Fine art and commercial photographer based in New York." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-brand">Elena Vasquez</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+    <span></span><span></span>
+  </button>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-gradient"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Fine Art &amp; Commercial Photography</p>
+    <h1>Capturing <em>Moments</em><br>That Matter</h1>
+    <p class="hero-sub">New York–based photographer specializing in portraits, landscapes, and editorial work. Every frame tells a story.</p>
+    <div class="hero-cta">
+      <a href="#work" class="btn-primary">View Portfolio</a>
+      <a href="#contact" class="btn-text">Book a Session →</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="stat-item"><strong>8+</strong><span>Years Experience</span></div>
+  <div class="stat-sep"></div>
+  <div class="stat-item"><strong>450+</strong><span>Projects Done</span></div>
+  <div class="stat-sep"></div>
+  <div class="stat-item"><strong>12</strong><span>Awards Won</span></div>
+  <div class="stat-sep"></div>
+  <div class="stat-item"><strong>30+</strong><span>Happy Clients</span></div>
+</div>
+
+<!-- WORK / GALLERY -->
+<section class="work" id="work">
+  <div class="work-header">
+    <div class="section-label">Portfolio</div>
+    <h2>Selected Work</h2>
+    <div class="filter-tabs">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="portrait">Portrait</button>
+      <button class="filter-btn" data-filter="landscape">Landscape</button>
+      <button class="filter-btn" data-filter="editorial">Editorial</button>
+      <button class="filter-btn" data-filter="street">Street</button>
+    </div>
+  </div>
+
+  <div class="gallery-masonry" id="gallery">
+
+    <div class="gallery-item tall" data-category="portrait" onclick="openLightbox(0)">
+      <div class="gallery-img" style="background:linear-gradient(160deg,#667eea 0%,#764ba2 100%)"></div>
+      <div class="gallery-overlay"><span class="gallery-title">Golden Hour Portrait</span><span class="gallery-cat">Portrait</span></div>
+    </div>
+
+    <div class="gallery-item" data-category="landscape" onclick="openLightbox(1)">
+      <div class="gallery-img" style="background:linear-gradient(160deg,#f093fb 0%,#f5576c 100%)"></div>
+      <div class="gallery-overlay"><span class="gallery-title">Dusk Over Manhattan</span><span class="gallery-cat">Landscape</span></div>
+    </div>
+
+    <div class="gallery-item" data-category="editorial" onclick="openLightbox(2)">
+      <div class="gallery-img" style="background:linear-gradient(160deg,#4facfe 0%,#00f2fe 100%)"></div>
+      <div class="gallery-overlay"><span class="gallery-title">Vogue Editorial</span><span class="gallery-cat">Editorial</span></div>
+    </div>
+
+    <div class="gallery-item wide" data-category="street" onclick="openLightbox(3)">
+      <div class="gallery-img" style="background:linear-gradient(160deg,#43e97b 0%,#38f9d7 100%)"></div>
+      <div class="gallery-overlay"><span class="gallery-title">Brooklyn Streets</span><span class="gallery-cat">Street</span></div>
+    </div>
+
+    <div class="gallery-item" data-category="portrait" onclick="openLightbox(4)">
+      <div class="gallery-img" style="background:linear-gradient(160deg,#fa709a 0%,#fee140 100%)"></div>
+      <div class="gallery-overlay"><span class="gallery-title">Silhouette Study</span><span class="gallery-cat">Portrait</span></div>
+    </div>
+
+    <div class="gallery-item tall" data-category="landscape" onclick="openLightbox(5)">
+      <div class="gallery-img" style="background:linear-gradient(160deg,#a18cd1 0%,#fbc2eb 100%)"></div>
+      <div class="gallery-overlay"><span class="gallery-title">Alpine Sunrise</span><span class="gallery-cat">Landscape</span></div>
+    </div>
+
+    <div class="gallery-item" data-category="editorial" onclick="openLightbox(6)">
+      <div class="gallery-img" style="background:linear-gradient(160deg,#ffecd2 0%,#fcb69f 100%)"></div>
+      <div class="gallery-overlay"><span class="gallery-title">Brand Campaign</span><span class="gallery-cat">Editorial</span></div>
+    </div>
+
+    <div class="gallery-item" data-category="street" onclick="openLightbox(7)">
+      <div class="gallery-img" style="background:linear-gradient(160deg,#2af598 0%,#009efd 100%)"></div>
+      <div class="gallery-overlay"><span class="gallery-title">Rain & Reflections</span><span class="gallery-cat">Street</span></div>
+    </div>
+
+    <div class="gallery-item" data-category="portrait" onclick="openLightbox(8)">
+      <div class="gallery-img" style="background:linear-gradient(160deg,#f9d423 0%,#ff4e50 100%)"></div>
+      <div class="gallery-overlay"><span class="gallery-title">Studio Portrait</span><span class="gallery-cat">Portrait</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()">✕</button>
+  <button class="lb-prev" onclick="event.stopPropagation();prevPhoto()">&#8249;</button>
+  <button class="lb-next" onclick="event.stopPropagation();nextPhoto()">&#8250;</button>
+  <div class="lb-content" onclick="event.stopPropagation()">
+    <div class="lb-img" id="lbImg"></div>
+    <div class="lb-info">
+      <h3 id="lbTitle"></h3>
+      <p id="lbCat"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-image">
+    <div class="about-img-block" style="background:linear-gradient(135deg,#667eea,#764ba2)">
+      <div class="about-img-overlay">EV</div>
+    </div>
+  </div>
+  <div class="about-content">
+    <div class="section-label">About</div>
+    <h2>The Photographer<br>Behind the Lens</h2>
+    <p>I'm Elena Vasquez, a New York–based photographer with over 8 years of experience capturing the poetry in everyday moments. My work spans portrait, landscape, editorial, and street photography.</p>
+    <p>Trained at the School of Visual Arts, I've had my work featured in <em>Vogue</em>, <em>The New Yorker</em>, and various galleries across Manhattan and Brooklyn.</p>
+    <div class="about-signature">Elena Vasquez</div>
+    <div class="about-awards">
+      <div class="award-item"><span class="award-icon">🏆</span><div><strong>IPA 2023</strong><p>International Photography Award — Portrait</p></div></div>
+      <div class="award-item"><span class="award-icon">🥇</span><div><strong>PDN Award</strong><p>Photo District News — Best Emerging Talent</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="section-label center">Services</div>
+    <h2 class="center">What I Offer</h2>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">📸</div>
+        <h3>Portrait Sessions</h3>
+        <p>Professional headshots, family portraits, and personal branding shoots tailored to your personality and vision.</p>
+        <div class="service-price">From $350</div>
+        <ul class="service-includes">
+          <li>2-hour session</li>
+          <li>20 edited images</li>
+          <li>Online gallery</li>
+          <li>Print release</li>
+        </ul>
+      </div>
+
+      <div class="service-card featured-service">
+        <div class="popular-badge">Most Popular</div>
+        <div class="service-icon">🎨</div>
+        <h3>Editorial & Brand</h3>
+        <p>Commercial photography for brands, publications, and advertising campaigns. Storytelling that sells.</p>
+        <div class="service-price">From $1,200</div>
+        <ul class="service-includes">
+          <li>Full-day shoot</li>
+          <li>50+ edited images</li>
+          <li>Commercial license</li>
+          <li>Art direction</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🌅</div>
+        <h3>Fine Art Prints</h3>
+        <p>Limited-edition archival prints of my landscape and street work, ready for your home or office.</p>
+        <div class="service-price">From $180</div>
+        <ul class="service-includes">
+          <li>Archival paper</li>
+          <li>Certificate of authenticity</li>
+          <li>Ships worldwide</li>
+          <li>Custom framing</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-label center">Testimonials</div>
+  <h2 class="center">Client Stories</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"Elena's eye for light is extraordinary. Our brand campaign exceeded every expectation — the images feel authentic and aspirational at the same time."</p>
+      <div class="testimonial-author">
+        <div class="ta-avatar" style="background:linear-gradient(135deg,#667eea,#764ba2)">SM</div>
+        <div><strong>Sarah Mitchell</strong><br><span>Creative Director, Lumiere Brand</span></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"Our engagement photos are absolutely stunning. Elena made us feel completely at ease and captured our story beautifully. Can't wait to see the wedding shots!"</p>
+      <div class="testimonial-author">
+        <div class="ta-avatar" style="background:linear-gradient(135deg,#f093fb,#f5576c)">JK</div>
+        <div><strong>James & Kate</strong><br><span>Wedding Clients</span></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"The fine art print I purchased is the centerpiece of our living room. The quality is museum-grade and the image takes your breath away every time."</p>
+      <div class="testimonial-author">
+        <div class="ta-avatar" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">RP</div>
+        <div><strong>Robert Park</strong><br><span>Art Collector</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <div class="section-label">Contact</div>
+      <h2>Let's Create<br>Something Together</h2>
+      <p>Have a project in mind? Fill out the form and I'll respond within 48 hours. For urgent inquiries, reach me directly.</p>
+      <div class="contact-links">
+        <a href="mailto:elena@example.com" class="contact-link-item">📧 elena@example.com</a>
+        <a href="tel:+12125550100" class="contact-link-item">📞 (212) 555-0100</a>
+        <a href="#" class="contact-link-item">📍 New York, NY</a>
+        <a href="#" class="contact-link-item">📷 @elenavasquez</a>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-field">
+          <label>Name</label>
+          <input type="text" placeholder="Your name" required />
+        </div>
+        <div class="form-field">
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com" required />
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Project Type</label>
+        <select>
+          <option>Portrait Session</option>
+          <option>Editorial / Brand</option>
+          <option>Fine Art Print</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Message</label>
+        <textarea rows="5" placeholder="Tell me about your vision..." required></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Send Message</button>
+      <div class="success-msg" id="successMsg">✅ Message sent! I'll be in touch soon.</div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">Elena Vasquez</div>
+    <div class="footer-social">
+      <a href="#">Instagram</a>
+      <a href="#">Behance</a>
+      <a href="#">500px</a>
+    </div>
+    <p class="footer-copy">&copy; 2024 Elena Vasquez Photography. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

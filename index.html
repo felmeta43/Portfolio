@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Website Pack</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #13131a;
+      --surface2: #1c1c26;
+      --border: #2a2a3d;
+      --text: #e8e8f0;
+      --muted: #8888aa;
+      --accent1: #6c63ff;
+      --accent2: #ff6b6b;
+      --accent3: #43e97b;
+      --accent4: #f7971e;
+      --accent5: #38f9d7;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-size: 1.2rem; font-weight: 700; color: var(--accent1); letter-spacing: -0.5px; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 6rem 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(108,99,255,.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .35rem 1rem; border-radius: 999px;
+      background: rgba(108,99,255,.15); border: 1px solid rgba(108,99,255,.35);
+      color: #a79fff; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+    .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent1); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 800; letter-spacing: -2px; line-height: 1.05;
+      margin-bottom: 1.5rem;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #6c63ff 0%, #ff6b6b 50%, #43e97b 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-sub {
+      max-width: 640px; color: var(--muted); font-size: 1.15rem;
+      margin: 0 auto 3rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .75rem 1.75rem; border-radius: 10px;
+      font-size: .95rem; font-weight: 600; cursor: pointer;
+      text-decoration: none; transition: all .2s;
+    }
+    .btn-primary {
+      background: var(--accent1); color: #fff;
+      box-shadow: 0 0 24px rgba(108,99,255,.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 36px rgba(108,99,255,.5); }
+    .btn-ghost {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { background: var(--surface2); }
+
+    /* ── STATS ── */
+    .stats {
+      display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 0 2rem;
+    }
+    .stat { text-align: center; }
+    .stat-num { font-size: 2.2rem; font-weight: 800; color: var(--text); }
+    .stat-label { font-size: .85rem; color: var(--muted); }
+
+    /* ── TEMPLATES SECTION ── */
+    .section { padding: 6rem 2rem; max-width: 1280px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-tag {
+      display: inline-block; padding: .25rem .8rem;
+      background: rgba(108,99,255,.12); color: var(--accent1);
+      border-radius: 4px; font-size: .78rem; letter-spacing: .08em;
+      text-transform: uppercase; margin-bottom: 1rem;
+    }
+    h2 { font-size: clamp(1.8rem,4vw,3rem); font-weight: 800; letter-spacing: -1px; margin-bottom: .75rem; }
+    .section-sub { color: var(--muted); max-width: 560px; margin: 0 auto; }
+
+    .templates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .template-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      transition: all .3s; cursor: pointer;
+      text-decoration: none; display: block;
+    }
+    .template-card:hover { border-color: var(--accent1); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+
+    .card-preview {
+      height: 220px; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-preview-inner { width: 100%; height: 100%; }
+
+    /* Developer preview */
+    .preview-developer { background: #0d1117; }
+    .preview-developer .code-line { height: 8px; border-radius: 4px; margin: 6px 16px; }
+    .preview-developer .cl1 { background: #58a6ff; width: 60%; }
+    .preview-developer .cl2 { background: #d2a8ff; width: 40%; margin-left: 40px; }
+    .preview-developer .cl3 { background: #79c0ff; width: 70%; }
+    .preview-developer .cl4 { background: #56d364; width: 30%; margin-left: 24px; }
+    .preview-developer .cl5 { background: #ff7b72; width: 50%; }
+    .preview-developer .terminal-bar { background: #161b22; height: 28px; display:flex;align-items:center;padding:0 12px;gap:6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-r { background: #ff5f57; } .dot-y { background: #febc2e; } .dot-g { background: #28c840; }
+
+    /* Photographer preview */
+    .preview-photographer { background: #f8f8f8; }
+    .photo-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 100px 100px; gap: 4px; padding: 12px; }
+    .photo-cell { border-radius: 4px; }
+    .pc1 { background: linear-gradient(135deg, #667eea, #764ba2); grid-row: span 2; }
+    .pc2 { background: linear-gradient(135deg, #f093fb, #f5576c); }
+    .pc3 { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+    .pc4 { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+    .pc5 { background: linear-gradient(135deg, #fa709a, #fee140); }
+
+    /* Company preview */
+    .preview-company { background: #f0f4ff; }
+    .company-nav { background: #1a365d; height: 36px; display:flex;align-items:center;padding:0 16px;gap:8px; }
+    .company-nav-dot { width: 40px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.3); }
+    .company-hero-area { padding: 20px 16px; display:flex;flex-direction:column;gap:8px;align-items:flex-start; }
+    .company-title-bar { height: 16px; border-radius: 3px; background: #1a365d; width: 70%; }
+    .company-sub-bar { height: 8px; border-radius: 3px; background: #3182ce; width: 50%; opacity: .6; }
+    .company-cta { height: 28px; border-radius: 6px; background: #3182ce; width: 100px; margin-top: 6px; }
+    .company-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; padding: 0 16px 16px; }
+    .company-card { background: white; border-radius: 6px; height: 52px; display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 2px 8px rgba(0,0,0,.08); }
+    .company-icon { width: 16px; height: 16px; border-radius: 4px; background: #3182ce; }
+    .company-card-line { height: 6px; border-radius: 3px; background: #e2e8f0; width: 60%; }
+
+    /* Creative agency preview */
+    .preview-agency { background: #0a0014; }
+    .agency-hero { padding: 20px; display:flex;flex-direction:column;gap:10px; }
+    .agency-big-bar { height: 24px; border-radius: 4px; background: linear-gradient(90deg,#a855f7,#ec4899); width: 80%; }
+    .agency-big-bar2 { height: 24px; border-radius: 4px; background: linear-gradient(90deg,#ec4899,#f59e0b); width: 60%; }
+    .agency-grid { display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 20px 20px; }
+    .agency-cell { border-radius: 8px; height: 70px; }
+    .agc1 { background: linear-gradient(135deg,#a855f7,#6366f1); }
+    .agc2 { background: linear-gradient(135deg,#ec4899,#f59e0b); }
+    .agc3 { background: linear-gradient(135deg,#06b6d4,#3b82f6); }
+    .agc4 { background: linear-gradient(135deg,#10b981,#059669); }
+
+    /* Freelancer preview */
+    .preview-freelancer { background: #fffbf7; }
+    .freelancer-header { background: linear-gradient(135deg,#f7971e,#ffd200); height: 90px; display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px; }
+    .fl-avatar { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.5); border: 2px solid white; }
+    .fl-name { height: 8px; width: 70px; border-radius: 4px; background: white; opacity: .8; }
+    .fl-cards { display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px; }
+    .fl-card { background: white; border-radius: 8px; height: 52px; display:flex;align-items:center;padding:8px;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.06); }
+    .fl-icon { width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0; }
+    .fl-lines { flex:1;display:flex;flex-direction:column;gap:4px; }
+    .fl-line { height: 5px; border-radius: 3px; background: #f0e6d0; }
+
+    .card-body { padding: 1.5rem; }
+    .card-tag {
+      display: inline-block; padding: .2rem .7rem;
+      border-radius: 999px; font-size: .75rem; font-weight: 600;
+      margin-bottom: .75rem;
+    }
+    .tag-dev { background: rgba(88,166,255,.15); color: #58a6ff; }
+    .tag-photo { background: rgba(209,209,209,.15); color: #bbb; }
+    .tag-company { background: rgba(49,130,206,.15); color: #63b3ed; }
+    .tag-agency { background: rgba(168,85,247,.15); color: #c084fc; }
+    .tag-freelancer { background: rgba(247,151,30,.15); color: #f7971e; }
+
+    .card-title { font-size: 1.15rem; font-weight: 700; margin-bottom: .4rem; color: var(--text); }
+    .card-desc { font-size: .875rem; color: var(--muted); line-height: 1.5; margin-bottom: 1.25rem; }
+
+    .card-features { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+    .feature-chip {
+      padding: .2rem .65rem; border-radius: 4px;
+      background: var(--surface2); border: 1px solid var(--border);
+      font-size: .72rem; color: var(--muted);
+    }
+    .card-cta {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .card-link {
+      display: inline-flex; align-items: center; gap: .4rem;
+      color: var(--accent1); font-size: .875rem; font-weight: 600;
+      text-decoration: none; transition: gap .2s;
+    }
+    .card-link:hover { gap: .7rem; }
+
+    /* ── FEATURES ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem;
+      transition: border-color .2s;
+    }
+    .feature-card:hover { border-color: rgba(108,99,255,.4); }
+    .feature-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-bottom: 1rem;
+    }
+    .feature-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: .4rem; }
+    .feature-card p { font-size: .85rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── HOW IT WORKS ── */
+    .steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; }
+    .step { text-align: center; padding: 2rem 1rem; }
+    .step-num {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent1), #9f7aea);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 800; color: #fff;
+      margin: 0 auto 1rem;
+    }
+    .step h3 { font-size: .95rem; font-weight: 700; margin-bottom: .4rem; }
+    .step p { font-size: .82rem; color: var(--muted); }
+
+    /* ── PRICING ── */
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+    .pricing-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 2rem;
+      position: relative; transition: all .3s;
+    }
+    .pricing-card.featured {
+      border-color: var(--accent1);
+      background: linear-gradient(135deg, rgba(108,99,255,.08), var(--surface));
+    }
+    .pricing-badge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--accent1); color: #fff;
+      padding: .2rem .9rem; border-radius: 999px; font-size: .75rem; font-weight: 700;
+    }
+    .pricing-name { font-size: .85rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .75rem; }
+    .pricing-price { font-size: 2.5rem; font-weight: 800; margin-bottom: .25rem; }
+    .pricing-price span { font-size: 1rem; color: var(--muted); font-weight: 400; }
+    .pricing-desc { font-size: .85rem; color: var(--muted); margin-bottom: 1.5rem; }
+    .pricing-features { list-style: none; display: flex; flex-direction: column; gap: .6rem; margin-bottom: 2rem; }
+    .pricing-features li { display: flex; align-items: center; gap: .5rem; font-size: .875rem; }
+    .pricing-features li::before { content: '✓'; color: var(--accent3); font-weight: 700; }
+
+    /* ── FAQ ── */
+    .faq-list { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: .75rem; }
+    .faq-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+    }
+    .faq-q {
+      width: 100%; background: none; border: none; color: var(--text);
+      padding: 1.1rem 1.5rem; text-align: left; font-size: .95rem; font-weight: 600;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      transition: background .2s;
+    }
+    .faq-q:hover { background: var(--surface2); }
+    .faq-q svg { transition: transform .25s; flex-shrink: 0; }
+    .faq-q.open svg { transform: rotate(45deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+    .faq-a.open { max-height: 200px; }
+    .faq-a p { padding: 0 1.5rem 1.1rem; color: var(--muted); font-size: .875rem; line-height: 1.7; }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: linear-gradient(135deg, #6c63ff 0%, #9f7aea 50%, #43e97b 100%);
+      border-radius: 20px; padding: 4rem 2rem; text-align: center;
+      margin: 2rem;
+      position: relative; overflow: hidden;
+    }
+    .cta-banner::before {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .cta-banner h2 { font-size: clamp(1.8rem,4vw,3rem); font-weight: 800; color: #fff; margin-bottom: 1rem; }
+    .cta-banner p { color: rgba(255,255,255,.85); margin-bottom: 2rem; font-size: 1.05rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border); padding: 2.5rem;
+      display: flex; flex-wrap: wrap; gap: 1.5rem;
+      align-items: center; justify-content: space-between;
+      color: var(--muted); font-size: .85rem;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+    .footer-links { display: flex; gap: 2rem; }
+
+    @media (max-width: 640px) {
+      nav { padding: .8rem 1.2rem; }
+      .nav-links { display: none; }
+      .hero { padding: 5rem 1.2rem 3rem; }
+      .section { padding: 4rem 1.2rem; }
+      .stats { padding: 2rem 1.2rem; gap: 2rem; }
+      .cta-banner { margin: 1rem; padding: 3rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">PortfolioPack</div>
+  <ul class="nav-links">
+    <li><a href="#templates">Templates</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#templates" class="btn btn-primary" style="padding:.55rem 1.2rem;font-size:.875rem;">Browse Templates</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge"><span></span> 5 Premium Templates Included</div>
+  <h1>The Ultimate<br><span class="gradient-text">Portfolio Pack</span></h1>
+  <p class="hero-sub">Stunning, ready-to-deploy portfolio websites for developers, photographers, agencies, companies & freelancers. Buy once, use forever.</p>
+  <div class="hero-actions">
+    <a href="#templates" class="btn btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      View Templates
+    </a>
+    <a href="#features" class="btn btn-ghost">Learn More</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">5</div><div class="stat-label">Unique Templates</div></div>
+  <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Pure HTML/CSS/JS</div></div>
+  <div class="stat"><div class="stat-num">Mobile</div><div class="stat-label">Fully Responsive</div></div>
+  <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Free Updates</div></div>
+</div>
+
+<!-- TEMPLATES -->
+<section class="section" id="templates">
+  <div class="section-header">
+    <div class="section-tag">Templates</div>
+    <h2>5 Templates. One Pack.</h2>
+    <p class="section-sub">Every template is pixel-perfect, responsive, and ready to customize in minutes.</p>
+  </div>
+
+  <div class="templates-grid">
+
+    <!-- Developer -->
+    <a href="developer/index.html" class="template-card">
+      <div class="card-preview preview-developer">
+        <div class="card-preview-inner">
+          <div class="terminal-bar"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>
+          <div style="padding:14px 0">
+            <div class="code-line cl1"></div>
+            <div class="code-line cl2"></div>
+            <div class="code-line cl3"></div>
+            <div class="code-line cl4"></div>
+            <div class="code-line cl5"></div>
+            <div class="code-line cl1" style="width:45%"></div>
+            <div class="code-line cl2" style="width:55%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <span class="card-tag tag-dev">Developer</span>
+        <h3 class="card-title">Developer Portfolio</h3>
+        <p class="card-desc">Dark-themed terminal-inspired portfolio with animated typing, skill bars, and project showcase for software engineers.</p>
+        <div class="card-features">
+          <span class="feature-chip">Typing Animation</span>
+          <span class="feature-chip">Skill Bars</span>
+          <span class="feature-chip">Project Cards</span>
+          <span class="feature-chip">Dark Theme</span>
+        </div>
+        <div class="card-cta">
+          <span class="card-link">Preview Template <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Photographer -->
+    <a href="photographer/index.html" class="template-card">
+      <div class="card-preview preview-photographer">
+        <div class="card-preview-inner">
+          <div class="photo-grid">
+            <div class="photo-cell pc1"></div>
+            <div class="photo-cell pc2"></div>
+            <div class="photo-cell pc3"></div>
+            <div class="photo-cell pc4"></div>
+            <div class="photo-cell pc5"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <span class="card-tag tag-photo">Photographer</span>
+        <h3 class="card-title">Photography Portfolio</h3>
+        <p class="card-desc">Elegant minimal design with masonry gallery, lightbox viewer, and full-screen hero for photographers & visual artists.</p>
+        <div class="card-features">
+          <span class="feature-chip">Masonry Gallery</span>
+          <span class="feature-chip">Lightbox</span>
+          <span class="feature-chip">Smooth Scroll</span>
+          <span class="feature-chip">Minimal</span>
+        </div>
+        <div class="card-cta">
+          <span class="card-link">Preview Template <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Company -->
+    <a href="company/index.html" class="template-card">
+      <div class="card-preview preview-company">
+        <div class="card-preview-inner">
+          <div class="company-nav"><div class="company-nav-dot"></div><div class="company-nav-dot"></div><div class="company-nav-dot"></div></div>
+          <div class="company-hero-area">
+            <div class="company-title-bar"></div>
+            <div class="company-sub-bar"></div>
+            <div class="company-cta"></div>
+          </div>
+          <div class="company-cards">
+            <div class="company-card"><div class="company-icon"></div><div class="company-card-line"></div></div>
+            <div class="company-card"><div class="company-icon" style="background:#43e97b"></div><div class="company-card-line"></div></div>
+            <div class="company-card"><div class="company-icon" style="background:#f7971e"></div><div class="company-card-line"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <span class="card-tag tag-company">Company</span>
+        <h3 class="card-title">Company Landing Page</h3>
+        <p class="card-desc">Professional corporate landing page with services, team section, testimonials, pricing, and a polished contact form.</p>
+        <div class="card-features">
+          <span class="feature-chip">Services</span>
+          <span class="feature-chip">Team</span>
+          <span class="feature-chip">Testimonials</span>
+          <span class="feature-chip">Pricing</span>
+        </div>
+        <div class="card-cta">
+          <span class="card-link">Preview Template <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Creative Agency -->
+    <a href="creative-agency/index.html" class="template-card">
+      <div class="card-preview preview-agency">
+        <div class="card-preview-inner">
+          <div class="agency-hero">
+            <div class="agency-big-bar"></div>
+            <div class="agency-big-bar2"></div>
+            <div style="height:8px;width:50%;background:rgba(255,255,255,.2);border-radius:4px;margin-top:4px;"></div>
+          </div>
+          <div class="agency-grid">
+            <div class="agency-cell agc1"></div>
+            <div class="agency-cell agc2"></div>
+            <div class="agency-cell agc3"></div>
+            <div class="agency-cell agc4"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <span class="card-tag tag-agency">Creative Agency</span>
+        <h3 class="card-title">Creative Agency</h3>
+        <p class="card-desc">Bold, visually striking design with gradient animations, portfolio showcase, and process timeline for design agencies.</p>
+        <div class="card-features">
+          <span class="feature-chip">Bold Design</span>
+          <span class="feature-chip">Portfolio Grid</span>
+          <span class="feature-chip">Animations</span>
+          <span class="feature-chip">Dark</span>
+        </div>
+        <div class="card-cta">
+          <span class="card-link">Preview Template <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Freelancer -->
+    <a href="freelancer/index.html" class="template-card">
+      <div class="card-preview preview-freelancer">
+        <div class="card-preview-inner">
+          <div class="freelancer-header">
+            <div class="fl-avatar"></div>
+            <div class="fl-name"></div>
+          </div>
+          <div class="fl-cards">
+            <div class="fl-card"><div class="fl-icon" style="background:linear-gradient(135deg,#f7971e,#ffd200)"></div><div class="fl-lines"><div class="fl-line" style="width:80%"></div><div class="fl-line" style="width:50%"></div></div></div>
+            <div class="fl-card"><div class="fl-icon" style="background:linear-gradient(135deg,#43e97b,#38f9d7)"></div><div class="fl-lines"><div class="fl-line" style="width:70%"></div><div class="fl-line" style="width:40%"></div></div></div>
+            <div class="fl-card"><div class="fl-icon" style="background:linear-gradient(135deg,#6c63ff,#9f7aea)"></div><div class="fl-lines"><div class="fl-line" style="width:65%"></div><div class="fl-line" style="width:45%"></div></div></div>
+            <div class="fl-card"><div class="fl-icon" style="background:linear-gradient(135deg,#f093fb,#f5576c)"></div><div class="fl-lines"><div class="fl-line" style="width:75%"></div><div class="fl-line" style="width:55%"></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <span class="card-tag tag-freelancer">Freelancer</span>
+        <h3 class="card-title">Freelancer Portfolio</h3>
+        <p class="card-desc">Warm, approachable design with services showcase, client testimonials, and a prominent booking CTA for freelancers.</p>
+        <div class="card-features">
+          <span class="feature-chip">Services</span>
+          <span class="feature-chip">Testimonials</span>
+          <span class="feature-chip">Booking CTA</span>
+          <span class="feature-chip">Warm Theme</span>
+        </div>
+        <div class="card-cta">
+          <span class="card-link">Preview Template <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="section-header">
+    <div class="section-tag">Features</div>
+    <h2>Everything You Need</h2>
+    <p class="section-sub">Built with modern best practices — no frameworks needed, just open and go.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(108,99,255,.15)">📱</div>
+      <h3>Fully Responsive</h3>
+      <p>Every template looks perfect on mobile, tablet, and desktop screens without any extra work.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(67,233,123,.15)">⚡</div>
+      <h3>Zero Dependencies</h3>
+      <p>Pure HTML, CSS, and vanilla JavaScript. No npm, no build tools, no frameworks required.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(247,151,30,.15)">🎨</div>
+      <h3>Easy to Customize</h3>
+      <p>CSS variables and well-commented code make it effortless to swap colors, fonts, and content.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(255,107,107,.15)">🚀</div>
+      <h3>Fast Performance</h3>
+      <p>Lightweight and optimized for Core Web Vitals. No JavaScript bloat or heavy assets.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(56,249,215,.15)">🎞️</div>
+      <h3>Smooth Animations</h3>
+      <p>CSS animations and Intersection Observer for elegant scroll-triggered effects.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(168,85,247,.15)">♿</div>
+      <h3>Accessible</h3>
+      <p>Semantic HTML, proper ARIA labels, keyboard navigation, and adequate color contrast.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" style="background:var(--surface);border-radius:20px;margin:0 2rem">
+  <div class="section-header">
+    <div class="section-tag">How It Works</div>
+    <h2>Up and Running in Minutes</h2>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><h3>Download the Pack</h3><p>Get all 5 templates in a single zip file, organized and ready to use.</p></div>
+    <div class="step"><div class="step-num">2</div><h3>Pick Your Template</h3><p>Open the template folder that fits your use case and open it in a browser.</p></div>
+    <div class="step"><div class="step-num">3</div><h3>Customize Content</h3><p>Edit the HTML directly — swap in your name, projects, images, and colors.</p></div>
+    <div class="step"><div class="step-num">4</div><h3>Go Live</h3><p>Deploy to GitHub Pages, Netlify, or any static host in one click.</p></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="section-header">
+    <div class="section-tag">Pricing</div>
+    <h2>Simple, Honest Pricing</h2>
+    <p class="section-sub">One-time purchase. No subscriptions, no hidden fees.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-name">Starter</div>
+      <div class="pricing-price">$19<span> /one-time</span></div>
+      <div class="pricing-desc">Perfect for a single personal project.</div>
+      <ul class="pricing-features">
+        <li>1 Template of your choice</li>
+        <li>Lifetime access</li>
+        <li>Free bug fix updates</li>
+        <li>Personal use license</li>
+      </ul>
+      <a href="#templates" class="btn btn-ghost" style="width:100%;justify-content:center">Get Started</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="pricing-badge">Most Popular</div>
+      <div class="pricing-name">Full Pack</div>
+      <div class="pricing-price">$49<span> /one-time</span></div>
+      <div class="pricing-desc">All 5 templates + future additions.</div>
+      <ul class="pricing-features">
+        <li>All 5 Templates</li>
+        <li>Future templates included</li>
+        <li>Commercial use license</li>
+        <li>Priority support</li>
+        <li>Figma source files</li>
+      </ul>
+      <a href="#templates" class="btn btn-primary" style="width:100%;justify-content:center">Buy Full Pack</a>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-name">Agency</div>
+      <div class="pricing-price">$149<span> /one-time</span></div>
+      <div class="pricing-desc">Build client sites without restrictions.</div>
+      <ul class="pricing-features">
+        <li>All 5 Templates</li>
+        <li>Unlimited client projects</li>
+        <li>White-label rights</li>
+        <li>Priority support</li>
+        <li>Figma source files</li>
+        <li>Custom color preset add-ons</li>
+      </ul>
+      <a href="#templates" class="btn btn-ghost" style="width:100%;justify-content:center">Get Agency License</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="section-header">
+    <div class="section-tag">FAQ</div>
+    <h2>Common Questions</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Do I need any coding experience?
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <div class="faq-a"><p>Basic HTML knowledge helps for customizing content, but you can replace text and images without any coding. The files are well-commented and beginner-friendly.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Can I use these for client projects?
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <div class="faq-a"><p>Yes! The Full Pack and Agency licenses allow commercial use. The Agency license lets you use the templates for unlimited client projects without any additional fees.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        What hosting do you recommend?
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <div class="faq-a"><p>GitHub Pages and Netlify both offer free static hosting. Just drag your folder to Netlify Drop and you'll have a live URL in 30 seconds — no configuration needed.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Are the templates SEO-friendly?
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <div class="faq-a"><p>Yes. All templates use semantic HTML5 elements, proper heading hierarchy, meta tags, and Open Graph tags. They're also fast-loading, which is a key ranking factor.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Do you offer refunds?
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <div class="faq-a"><p>We offer a 14-day money-back guarantee if you're not satisfied. Just reach out and we'll process your refund — no questions asked.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <h2>Ready to Stand Out Online?</h2>
+  <p>Join hundreds of developers, photographers, and agencies who chose PortfolioPack.</p>
+  <a href="#templates" class="btn" style="background:white;color:#6c63ff;font-weight:700">Browse All Templates</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="nav-logo">PortfolioPack</div>
+  <div class="footer-links">
+    <a href="#templates">Templates</a>
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <div>&copy; 2024 PortfolioPack. All rights reserved.</div>
+</footer>
+
+<script>
+function toggleFaq(btn) {
+  const isOpen = btn.classList.contains('open');
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.classList.remove('open');
+    q.nextElementSibling.classList.remove('open');
+  });
+  if (!isOpen) {
+    btn.classList.add('open');
+    btn.nextElementSibling.classList.add('open');
+  }
+}
+
+// Animate stats on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.template-card, .feature-card, .step, .pricing-card').forEach(el => {
+  el.style.opacity = '0'; el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity .5s ease, transform .5s ease';
+  observer.observe(el);
+});
+const visObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.template-card, .feature-card, .step, .pricing-card').forEach(el => visObs.observe(el));
+</script>
+</body>
+</html>
