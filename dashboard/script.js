@@ -23,16 +23,24 @@ document.querySelectorAll('.modal-overlay').forEach(overlay => {
 
 // ── Navigation ──
 const sectionTitles = {
-  overview: ['Overview', 'Welcome back to your dashboard'],
-  profile: ['Profile', 'Edit your personal information & bio'],
-  projects: ['Projects', 'Manage your portfolio projects'],
-  skills: ['Skills', 'Manage your technical skills'],
-  education: ['Education', 'Manage your educational background'],
-  experience: ['Experience', 'Manage your work experience'],
-  certificates: ['Certificates', 'Manage your certifications & credentials'],
-  testimonials: ['Testimonials', 'Review and approve testimonials'],
-  social: ['Social Links', 'Manage your social media profiles'],
-  settings: ['Settings', 'Theme, language, data management'],
+  overview:     ['Overview',        'Welcome back to your dashboard'],
+  profile:      ['Profile',         'Edit your personal information & bio'],
+  projects:     ['Projects',        'Manage your portfolio projects'],
+  skills:       ['Skills',          'Manage your technical skills'],
+  education:    ['Education',       'Manage your educational background'],
+  experience:   ['Experience',      'Manage your work experience'],
+  certificates: ['Certificates',    'Manage your certifications & credentials'],
+  testimonials: ['Testimonials',    'Review and approve testimonials'],
+  social:       ['Social Links',    'Manage your social media profiles'],
+  branding:     ['Branding & Hero', 'Edit names, taglines, and hero copy for each template'],
+  services:     ['Services',        'Manage services offered (company / agency templates)'],
+  team:         ['Team',            'Manage team members (company template)'],
+  gallery:      ['Gallery',         'Manage photo gallery (photographer template)'],
+  stats:        ['Stats',           'Edit key statistics shown across templates'],
+  faq:          ['FAQ',             'Manage frequently asked questions'],
+  work:         ['Portfolio Work',  'Manage featured work / case studies (agency & freelancer)'],
+  pricing:      ['Pricing',         'Manage pricing plans'],
+  settings:     ['Settings',        'Theme, language, data management'],
 };
 
 function showSection(name, btn) {
@@ -44,7 +52,26 @@ function showSection(name, btn) {
   document.getElementById('topbarTitle').textContent = title;
   document.getElementById('topbarSub').textContent = sub;
   // Render section
-  const renderers = { overview: renderOverview, projects: renderProjects, skills: renderSkills, education: renderEducation, experience: renderExperience, certificates: renderCertificates, testimonials: renderTestimonials, social: renderSocial, settings: renderSettings, profile: loadProfileForm };
+  const renderers = {
+    overview:     renderOverview,
+    projects:     renderProjects,
+    skills:       renderSkills,
+    education:    renderEducation,
+    experience:   renderExperience,
+    certificates: renderCertificates,
+    testimonials: renderTestimonials,
+    social:       renderSocial,
+    settings:     renderSettings,
+    profile:      loadProfileForm,
+    branding:     renderBranding,
+    services:     renderServices,
+    team:         renderTeam,
+    gallery:      renderGallery,
+    stats:        renderStats,
+    faq:          renderFaq,
+    work:         renderWork,
+    pricing:      renderPricing,
+  };
   if (renderers[name]) renderers[name]();
   // Close sidebar on mobile
   if (window.innerWidth < 900) document.getElementById('sidebar').classList.remove('open');
@@ -67,16 +94,24 @@ function renderOverview() {
     <div class="stat-card"><div class="stat-icon">👁️</div><div class="stat-value">${totalVisits}</div><div class="stat-label">Total Visits</div></div>
     <div class="stat-card"><div class="stat-icon">🏆</div><div class="stat-value">${(data.certificates||[]).length}</div><div class="stat-label">Certificates</div></div>
     <div class="stat-card"><div class="stat-icon">💼</div><div class="stat-value">${(data.experience||[]).length}</div><div class="stat-label">Experiences</div></div>
+    <div class="stat-card"><div class="stat-icon">🛠️</div><div class="stat-value">${(data.services||[]).length}</div><div class="stat-label">Services</div></div>
+    <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-value">${(data.team||[]).length}</div><div class="stat-label">Team Members</div></div>
+    <div class="stat-card"><div class="stat-icon">🖼️</div><div class="stat-value">${(data.gallery||[]).length}</div><div class="stat-label">Gallery Items</div></div>
   `;
 
   document.getElementById('overviewQuickLinks').innerHTML = `
     ${[
-      { icon:'👤', label:'Edit Profile', section:'profile' },
-      { icon:'📁', label:'Add Project', section:'projects' },
-      { icon:'⚡', label:'Add Skill', section:'skills' },
-      { icon:'⭐', label:'Review Testimonials', section:'testimonials' },
-      { icon:'🔗', label:'Social Links', section:'social' },
-      { icon:'⚙️', label:'Settings', section:'settings' },
+      { icon:'👤', label:'Edit Profile',        section:'profile' },
+      { icon:'📁', label:'Add Project',          section:'projects' },
+      { icon:'⚡', label:'Add Skill',            section:'skills' },
+      { icon:'⭐', label:'Review Testimonials',  section:'testimonials' },
+      { icon:'🔗', label:'Social Links',         section:'social' },
+      { icon:'🏢', label:'Branding & Hero',      section:'branding' },
+      { icon:'🛠️', label:'Services',            section:'services' },
+      { icon:'👥', label:'Team',                 section:'team' },
+      { icon:'🖼️', label:'Gallery',             section:'gallery' },
+      { icon:'💰', label:'Pricing',              section:'pricing' },
+      { icon:'⚙️', label:'Settings',            section:'settings' },
     ].map(q => `<button onclick="showSection('${q.section}', document.querySelector('[data-section=${q.section}]'))"
       style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;cursor:pointer;color:var(--text);font-size:.9rem;display:flex;align-items:center;gap:.75rem;font-family:inherit;transition:border-color .2s"
       onmouseover="this.style.borderColor='rgba(108,99,255,.4)'" onmouseout="this.style.borderColor='var(--border)'">
@@ -471,13 +506,13 @@ function rejectTestimonial(id) { TestimonialsStore.reject(id); renderTestimonial
 
 // ── SOCIAL LINKS ──
 const SOCIAL_META = [
-  { key: 'linkedin', label: 'LinkedIn', icon: '💼', color: '#0a66c2', placeholder: 'https://linkedin.com/in/...' },
-  { key: 'github', label: 'GitHub', icon: '🐙', color: '#333', placeholder: 'https://github.com/...' },
-  { key: 'facebook', label: 'Facebook', icon: '👤', color: '#1877f2', placeholder: 'https://facebook.com/...' },
-  { key: 'telegram', label: 'Telegram', icon: '✈️', color: '#26a5e4', placeholder: 'https://t.me/...' },
-  { key: 'tiktok', label: 'TikTok', icon: '🎵', color: '#ff0050', placeholder: 'https://tiktok.com/@...' },
-  { key: 'youtube', label: 'YouTube', icon: '▶️', color: '#ff0000', placeholder: 'https://youtube.com/...' },
-  { key: 'twitter', label: 'Twitter / X', icon: '𝕏', color: '#1d9bf0', placeholder: 'https://twitter.com/...' },
+  { key: 'linkedin', label: 'LinkedIn',    icon: '💼', color: '#0a66c2', placeholder: 'https://linkedin.com/in/...' },
+  { key: 'github',   label: 'GitHub',      icon: '🐙', color: '#333',    placeholder: 'https://github.com/...' },
+  { key: 'facebook', label: 'Facebook',    icon: '👤', color: '#1877f2', placeholder: 'https://facebook.com/...' },
+  { key: 'telegram', label: 'Telegram',    icon: '✈️', color: '#26a5e4', placeholder: 'https://t.me/...' },
+  { key: 'tiktok',   label: 'TikTok',      icon: '🎵', color: '#ff0050', placeholder: 'https://tiktok.com/@...' },
+  { key: 'youtube',  label: 'YouTube',     icon: '▶️', color: '#ff0000', placeholder: 'https://youtube.com/...' },
+  { key: 'twitter',  label: 'Twitter / X', icon: '𝕏',  color: '#1d9bf0', placeholder: 'https://twitter.com/...' },
 ];
 
 function renderSocial() {
@@ -501,6 +536,457 @@ function saveSocial() {
     });
   });
   toast('Social links saved!');
+}
+
+// ── BRANDING & HERO ──
+function renderBranding() {
+  const data = PortfolioStore.get();
+  const b = data.branding || {};
+  const h = data.hero || {};
+
+  // Hero
+  document.getElementById('br-headline').value    = h.headline   || '';
+  document.getElementById('br-subheading').value  = h.subheading || '';
+  document.getElementById('br-cta1').value        = h.cta1       || '';
+  document.getElementById('br-cta2').value        = h.cta2       || '';
+
+  // Company
+  document.getElementById('br-companyName').value    = b.companyName    || '';
+  document.getElementById('br-companyTagline').value = b.companyTagline || '';
+  document.getElementById('br-companyDesc').value    = b.companyDesc    || '';
+
+  // Agency
+  document.getElementById('br-agencyName').value    = b.agencyName    || '';
+  document.getElementById('br-agencyTagline').value = b.agencyTagline || '';
+  document.getElementById('br-agencyDesc').value    = b.agencyDesc    || '';
+
+  // Photographer
+  document.getElementById('br-photographerName').value    = b.photographerName    || '';
+  document.getElementById('br-photographerTagline').value = b.photographerTagline || '';
+  document.getElementById('br-photographerBio').value     = b.photographerBio     || '';
+
+  // Freelancer
+  document.getElementById('br-freelancerTagline').value = b.freelancerTagline || '';
+  document.getElementById('br-freelancerBio').value     = b.freelancerBio     || '';
+}
+
+function saveBranding() {
+  PortfolioStore.update(d => {
+    d.hero = d.hero || {};
+    d.hero.headline   = document.getElementById('br-headline').value.trim();
+    d.hero.subheading = document.getElementById('br-subheading').value.trim();
+    d.hero.cta1       = document.getElementById('br-cta1').value.trim();
+    d.hero.cta2       = document.getElementById('br-cta2').value.trim();
+
+    d.branding = d.branding || {};
+    d.branding.companyName       = document.getElementById('br-companyName').value.trim();
+    d.branding.companyTagline    = document.getElementById('br-companyTagline').value.trim();
+    d.branding.companyDesc       = document.getElementById('br-companyDesc').value.trim();
+    d.branding.agencyName        = document.getElementById('br-agencyName').value.trim();
+    d.branding.agencyTagline     = document.getElementById('br-agencyTagline').value.trim();
+    d.branding.agencyDesc        = document.getElementById('br-agencyDesc').value.trim();
+    d.branding.photographerName    = document.getElementById('br-photographerName').value.trim();
+    d.branding.photographerTagline = document.getElementById('br-photographerTagline').value.trim();
+    d.branding.photographerBio     = document.getElementById('br-photographerBio').value.trim();
+    d.branding.freelancerTagline   = document.getElementById('br-freelancerTagline').value.trim();
+    d.branding.freelancerBio       = document.getElementById('br-freelancerBio').value.trim();
+  });
+  toast('Branding saved!');
+}
+
+// ── SERVICES ──
+function renderServices() {
+  const { services = [] } = PortfolioStore.get();
+  const list = document.getElementById('serviceList');
+  if (!services.length) { list.innerHTML = '<p style="color:var(--muted);padding:1rem">No services yet. Click "+ Add Service" to get started.</p>'; return; }
+  list.innerHTML = services.map(s => `
+    <div class="list-item">
+      <span style="font-size:1.8rem;line-height:1">${s.icon || '🛠️'}</span>
+      <div class="list-item-content">
+        <div class="list-item-title" style="display:flex;align-items:center;gap:.5rem">
+          ${s.title}
+          ${s.price ? `<span style="font-size:.75rem;color:var(--accent);font-weight:600">${s.price}</span>` : ''}
+        </div>
+        <div class="list-item-sub">${s.desc ? s.desc.slice(0, 100) + (s.desc.length > 100 ? '…' : '') : ''}</div>
+        <div class="list-item-tags">${(s.features||[]).map(f=>`<span class="list-tag">${f}</span>`).join('')}</div>
+      </div>
+      <div class="item-actions">
+        <button class="btn-edit" onclick="openServiceModal('${s.id}')">✏️ Edit</button>
+        <button class="btn-delete" onclick="deleteItem('services','${s.id}',renderServices)">🗑</button>
+      </div>
+    </div>`).join('');
+}
+
+function openServiceModal(id) {
+  ['svc-id','svc-icon','svc-title','svc-desc','svc-price','svc-features'].forEach(i => { const el=document.getElementById(i); if(el) el.value=''; });
+  document.getElementById('svc-color').value = '#3182ce';
+  document.getElementById('serviceModalTitle').textContent = id ? 'Edit Service' : 'Add Service';
+  if (id) {
+    const s = PortfolioStore.get().services.find(x => x.id === id);
+    if (s) {
+      document.getElementById('svc-id').value       = s.id;
+      document.getElementById('svc-icon').value     = s.icon     || '';
+      document.getElementById('svc-title').value    = s.title    || '';
+      document.getElementById('svc-desc').value     = s.desc     || '';
+      document.getElementById('svc-price').value    = s.price    || '';
+      document.getElementById('svc-color').value    = s.color    || '#3182ce';
+      document.getElementById('svc-features').value = (s.features || []).join(', ');
+    }
+  }
+  openModal('serviceModal');
+}
+
+function saveService() {
+  const id = document.getElementById('svc-id').value;
+  const item = {
+    icon:     document.getElementById('svc-icon').value.trim(),
+    title:    document.getElementById('svc-title').value.trim(),
+    desc:     document.getElementById('svc-desc').value.trim(),
+    price:    document.getElementById('svc-price').value.trim(),
+    color:    document.getElementById('svc-color').value,
+    features: document.getElementById('svc-features').value.split(',').map(f => f.trim()).filter(Boolean),
+  };
+  if (!item.title) { toast('Service title is required', 'error'); return; }
+  if (id) PortfolioStore.updateItem('services', id, item);
+  else PortfolioStore.addItem('services', item);
+  closeModal('serviceModal');
+  renderServices();
+  toast(id ? 'Service updated!' : 'Service added!');
+}
+
+// ── TEAM ──
+// Store pending photo between open and save
+let _pendingTeamPhoto = undefined;
+
+function renderTeam() {
+  const { team = [] } = PortfolioStore.get();
+  const list = document.getElementById('teamList');
+  if (!team.length) { list.innerHTML = '<p style="color:var(--muted);padding:1rem">No team members yet. Click "+ Add Member" to get started.</p>'; return; }
+  list.innerHTML = team.map(m => `
+    <div class="list-item">
+      <div style="width:48px;height:48px;border-radius:50%;background:var(--surface2);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.3rem">
+        ${m.photo ? `<img src="${m.photo}" style="width:100%;height:100%;object-fit:cover" />` : '👤'}
+      </div>
+      <div class="list-item-content">
+        <div class="list-item-title">${m.name}</div>
+        <div class="list-item-sub">${m.role}</div>
+        ${m.bio ? `<div style="font-size:.78rem;color:var(--muted);margin-top:.3rem">${m.bio.slice(0,100)}${m.bio.length>100?'…':''}</div>` : ''}
+      </div>
+      <div class="item-actions">
+        <button class="btn-edit" onclick="openTeamModal('${m.id}')">✏️ Edit</button>
+        <button class="btn-delete" onclick="deleteItem('team','${m.id}',renderTeam)">🗑</button>
+      </div>
+    </div>`).join('');
+}
+
+function openTeamModal(id) {
+  ['tm-id','tm-name','tm-role','tm-bio','tm-linkedin','tm-twitter'].forEach(i => { const el=document.getElementById(i); if(el) el.value=''; });
+  _pendingTeamPhoto = undefined;
+  document.getElementById('tmPhotoPreview').innerHTML = '👤';
+  document.getElementById('tmPhotoInput').value = '';
+  document.getElementById('teamModalTitle').textContent = id ? 'Edit Team Member' : 'Add Team Member';
+  if (id) {
+    const m = PortfolioStore.get().team.find(x => x.id === id);
+    if (m) {
+      document.getElementById('tm-id').value       = m.id;
+      document.getElementById('tm-name').value     = m.name     || '';
+      document.getElementById('tm-role').value     = m.role     || '';
+      document.getElementById('tm-bio').value      = m.bio      || '';
+      document.getElementById('tm-linkedin').value = m.linkedin || '';
+      document.getElementById('tm-twitter').value  = m.twitter  || '';
+      const prev = document.getElementById('tmPhotoPreview');
+      if (m.photo) {
+        prev.innerHTML = `<img src="${m.photo}" style="width:100%;height:100%;object-fit:cover;border-radius:50%" />`;
+        _pendingTeamPhoto = m.photo;
+      }
+    }
+  }
+  openModal('teamModal');
+}
+
+function handleTeamPhotoUpload(input) {
+  const file = input.files[0];
+  if (!file || !file.type.startsWith('image/')) return;
+  if (file.size > 3 * 1024 * 1024) { toast('Image too large (max 3MB)', 'error'); return; }
+  const reader = new FileReader();
+  reader.onload = e => {
+    _pendingTeamPhoto = e.target.result;
+    document.getElementById('tmPhotoPreview').innerHTML = `<img src="${e.target.result}" style="width:100%;height:100%;object-fit:cover;border-radius:50%" />`;
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearTeamPhoto() {
+  _pendingTeamPhoto = null;
+  document.getElementById('tmPhotoPreview').innerHTML = '👤';
+  document.getElementById('tmPhotoInput').value = '';
+}
+
+function saveTeamMember() {
+  const id = document.getElementById('tm-id').value;
+  const item = {
+    name:     document.getElementById('tm-name').value.trim(),
+    role:     document.getElementById('tm-role').value.trim(),
+    bio:      document.getElementById('tm-bio').value.trim(),
+    linkedin: document.getElementById('tm-linkedin').value.trim(),
+    twitter:  document.getElementById('tm-twitter').value.trim(),
+    photo:    _pendingTeamPhoto !== undefined ? _pendingTeamPhoto : null,
+  };
+  if (!item.name) { toast('Name is required', 'error'); return; }
+  if (id) PortfolioStore.updateItem('team', id, item);
+  else PortfolioStore.addItem('team', item);
+  closeModal('teamModal');
+  renderTeam();
+  toast(id ? 'Team member updated!' : 'Team member added!');
+}
+
+// ── GALLERY ──
+function renderGallery() {
+  const { gallery = [] } = PortfolioStore.get();
+  const list = document.getElementById('galleryList');
+  if (!gallery.length) { list.innerHTML = '<p style="color:var(--muted);padding:1rem">No gallery items yet. Click "+ Add Item" to get started.</p>'; return; }
+  list.innerHTML = gallery.map(g => `
+    <div class="list-item">
+      <div style="width:60px;height:44px;border-radius:6px;background:${g.imageUrl ? 'none' : g.color || 'var(--surface2)'};overflow:hidden;flex-shrink:0">
+        ${g.imageUrl ? `<img src="${g.imageUrl}" style="width:100%;height:100%;object-fit:cover" />` : ''}
+      </div>
+      <div class="list-item-content">
+        <div class="list-item-title">${g.title}</div>
+        <div class="list-item-sub">${g.category || ''}</div>
+      </div>
+      <div class="item-actions">
+        <button class="btn-edit" onclick="openGalleryModal('${g.id}')">✏️ Edit</button>
+        <button class="btn-delete" onclick="deleteItem('gallery','${g.id}',renderGallery)">🗑</button>
+      </div>
+    </div>`).join('');
+}
+
+function openGalleryModal(id) {
+  ['gl-id','gl-title','gl-category','gl-imageUrl','gl-color'].forEach(i => { const el=document.getElementById(i); if(el) el.value=''; });
+  document.getElementById('galleryModalTitle').textContent = id ? 'Edit Gallery Item' : 'Add Gallery Item';
+  if (id) {
+    const g = PortfolioStore.get().gallery.find(x => x.id === id);
+    if (g) {
+      document.getElementById('gl-id').value       = g.id;
+      document.getElementById('gl-title').value    = g.title    || '';
+      document.getElementById('gl-category').value = g.category || '';
+      document.getElementById('gl-imageUrl').value = g.imageUrl || '';
+      document.getElementById('gl-color').value    = g.color    || '';
+    }
+  }
+  openModal('galleryModal');
+}
+
+function saveGalleryItem() {
+  const id = document.getElementById('gl-id').value;
+  const item = {
+    title:    document.getElementById('gl-title').value.trim(),
+    category: document.getElementById('gl-category').value.trim(),
+    imageUrl: document.getElementById('gl-imageUrl').value.trim(),
+    color:    document.getElementById('gl-color').value.trim(),
+  };
+  if (!item.title) { toast('Title is required', 'error'); return; }
+  if (id) PortfolioStore.updateItem('gallery', id, item);
+  else PortfolioStore.addItem('gallery', item);
+  closeModal('galleryModal');
+  renderGallery();
+  toast(id ? 'Gallery item updated!' : 'Gallery item added!');
+}
+
+// ── STATS ──
+function renderStats() {
+  const { stats = [] } = PortfolioStore.get();
+  document.getElementById('statsList').innerHTML = stats.map((s, idx) => `
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem">
+      <div style="font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem">Stat ${idx + 1}</div>
+      <input type="hidden" id="stat-id-${idx}" value="${s.id}" />
+      <div class="form-group" style="margin-bottom:.6rem"><label style="font-size:.75rem">Icon (emoji)</label>
+        <input id="stat-icon-${idx}" value="${s.icon || ''}" placeholder="🚀" maxlength="4" />
+      </div>
+      <div class="form-group" style="margin-bottom:.6rem"><label style="font-size:.75rem">Value</label>
+        <input id="stat-value-${idx}" value="${s.value || ''}" placeholder="150+" />
+      </div>
+      <div class="form-group"><label style="font-size:.75rem">Label</label>
+        <input id="stat-label-${idx}" value="${s.label || ''}" placeholder="Projects Completed" />
+      </div>
+    </div>`).join('');
+}
+
+function saveStats() {
+  const { stats = [] } = PortfolioStore.get();
+  PortfolioStore.update(d => {
+    d.stats = stats.map((s, idx) => ({
+      id:    document.getElementById(`stat-id-${idx}`)?.value    || s.id,
+      icon:  document.getElementById(`stat-icon-${idx}`)?.value  || s.icon,
+      value: document.getElementById(`stat-value-${idx}`)?.value || s.value,
+      label: document.getElementById(`stat-label-${idx}`)?.value || s.label,
+    }));
+  });
+  toast('Stats saved!');
+}
+
+// ── FAQ ──
+function renderFaq() {
+  const { faq = [] } = PortfolioStore.get();
+  const list = document.getElementById('faqList');
+  if (!faq.length) { list.innerHTML = '<p style="color:var(--muted);padding:1rem">No FAQ items yet. Click "+ Add FAQ" to get started.</p>'; return; }
+  list.innerHTML = faq.map(f => `
+    <div class="list-item">
+      <span style="font-size:1.4rem">❓</span>
+      <div class="list-item-content">
+        <div class="list-item-title">${f.question}</div>
+        <div class="list-item-sub">${f.answer ? f.answer.slice(0, 120) + (f.answer.length > 120 ? '…' : '') : ''}</div>
+      </div>
+      <div class="item-actions">
+        <button class="btn-edit" onclick="openFaqModal('${f.id}')">✏️ Edit</button>
+        <button class="btn-delete" onclick="deleteItem('faq','${f.id}',renderFaq)">🗑</button>
+      </div>
+    </div>`).join('');
+}
+
+function openFaqModal(id) {
+  ['fq-id','fq-question','fq-answer'].forEach(i => { const el=document.getElementById(i); if(el) el.value=''; });
+  document.getElementById('faqModalTitle').textContent = id ? 'Edit FAQ' : 'Add FAQ';
+  if (id) {
+    const f = PortfolioStore.get().faq.find(x => x.id === id);
+    if (f) {
+      document.getElementById('fq-id').value       = f.id;
+      document.getElementById('fq-question').value = f.question || '';
+      document.getElementById('fq-answer').value   = f.answer   || '';
+    }
+  }
+  openModal('faqModal');
+}
+
+function saveFaqItem() {
+  const id = document.getElementById('fq-id').value;
+  const item = {
+    question: document.getElementById('fq-question').value.trim(),
+    answer:   document.getElementById('fq-answer').value.trim(),
+  };
+  if (!item.question) { toast('Question is required', 'error'); return; }
+  if (id) PortfolioStore.updateItem('faq', id, item);
+  else PortfolioStore.addItem('faq', item);
+  closeModal('faqModal');
+  renderFaq();
+  toast(id ? 'FAQ updated!' : 'FAQ added!');
+}
+
+// ── PORTFOLIO WORK ──
+function renderWork() {
+  const { work = [] } = PortfolioStore.get();
+  const list = document.getElementById('workList');
+  if (!work.length) { list.innerHTML = '<p style="color:var(--muted);padding:1rem">No portfolio work yet. Click "+ Add Work" to get started.</p>'; return; }
+  list.innerHTML = work.map(w => `
+    <div class="list-item">
+      <div style="width:52px;height:40px;border-radius:6px;background:${w.color || 'var(--surface2)'};flex-shrink:0"></div>
+      <div class="list-item-content">
+        <div class="list-item-title">${w.title} <span style="font-size:.75rem;color:var(--muted);font-weight:400">${w.client ? '— ' + w.client : ''}</span></div>
+        <div class="list-item-sub">${w.category || ''}${w.desc ? ' · ' + w.desc.slice(0, 80) + (w.desc.length > 80 ? '…' : '') : ''}</div>
+        <div class="list-item-tags">${(w.tags||[]).map(t=>`<span class="list-tag">${t}</span>`).join('')}</div>
+      </div>
+      <div class="item-actions">
+        <button class="btn-edit" onclick="openWorkModal('${w.id}')">✏️ Edit</button>
+        <button class="btn-delete" onclick="deleteItem('work','${w.id}',renderWork)">🗑</button>
+      </div>
+    </div>`).join('');
+}
+
+function openWorkModal(id) {
+  ['wk-id','wk-title','wk-client','wk-category','wk-desc','wk-color','wk-tags'].forEach(i => { const el=document.getElementById(i); if(el) el.value=''; });
+  document.getElementById('workModalTitle').textContent = id ? 'Edit Portfolio Work' : 'Add Portfolio Work';
+  if (id) {
+    const w = PortfolioStore.get().work.find(x => x.id === id);
+    if (w) {
+      document.getElementById('wk-id').value       = w.id;
+      document.getElementById('wk-title').value    = w.title    || '';
+      document.getElementById('wk-client').value   = w.client   || '';
+      document.getElementById('wk-category').value = w.category || '';
+      document.getElementById('wk-desc').value     = w.desc     || '';
+      document.getElementById('wk-color').value    = w.color    || '';
+      document.getElementById('wk-tags').value     = (w.tags || []).join(', ');
+    }
+  }
+  openModal('workModal');
+}
+
+function saveWorkItem() {
+  const id = document.getElementById('wk-id').value;
+  const item = {
+    title:    document.getElementById('wk-title').value.trim(),
+    client:   document.getElementById('wk-client').value.trim(),
+    category: document.getElementById('wk-category').value.trim(),
+    desc:     document.getElementById('wk-desc').value.trim(),
+    color:    document.getElementById('wk-color').value.trim(),
+    tags:     document.getElementById('wk-tags').value.split(',').map(t => t.trim()).filter(Boolean),
+  };
+  if (!item.title) { toast('Project title is required', 'error'); return; }
+  if (id) PortfolioStore.updateItem('work', id, item);
+  else PortfolioStore.addItem('work', item);
+  closeModal('workModal');
+  renderWork();
+  toast(id ? 'Work item updated!' : 'Work item added!');
+}
+
+// ── PRICING ──
+function renderPricing() {
+  const { pricing = [] } = PortfolioStore.get();
+  const list = document.getElementById('pricingList');
+  if (!pricing.length) { list.innerHTML = '<p style="color:var(--muted);padding:1rem">No pricing plans yet. Click "+ Add Plan" to get started.</p>'; return; }
+  list.innerHTML = pricing.map(p => `
+    <div class="list-item">
+      <div class="list-item-content">
+        <div class="list-item-title">
+          ${p.name} <span style="color:var(--accent);font-weight:700">${p.price}${p.period ? ' / ' + p.period : ''}</span>
+          ${p.featured ? '<span class="featured-badge">Featured</span>' : ''}
+        </div>
+        <div class="list-item-sub">${p.desc || ''}</div>
+        <div class="list-item-tags">${(p.features||[]).map(f=>`<span class="list-tag">${f}</span>`).join('')}</div>
+      </div>
+      <div class="item-actions">
+        <button class="btn-edit" onclick="openPricingModal('${p.id}')">✏️ Edit</button>
+        <button class="btn-delete" onclick="deleteItem('pricing','${p.id}',renderPricing)">🗑</button>
+      </div>
+    </div>`).join('');
+}
+
+function openPricingModal(id) {
+  ['pc-id','pc-name','pc-price','pc-period','pc-desc','pc-features','pc-cta'].forEach(i => { const el=document.getElementById(i); if(el) el.value=''; });
+  document.getElementById('pc-featured').checked = false;
+  document.getElementById('pricingModalTitle').textContent = id ? 'Edit Pricing Plan' : 'Add Pricing Plan';
+  if (id) {
+    const p = PortfolioStore.get().pricing.find(x => x.id === id);
+    if (p) {
+      document.getElementById('pc-id').value       = p.id;
+      document.getElementById('pc-name').value     = p.name     || '';
+      document.getElementById('pc-price').value    = p.price    || '';
+      document.getElementById('pc-period').value   = p.period   || '';
+      document.getElementById('pc-desc').value     = p.desc     || '';
+      document.getElementById('pc-features').value = (p.features || []).join(', ');
+      document.getElementById('pc-cta').value      = p.cta      || '';
+      document.getElementById('pc-featured').checked = !!p.featured;
+    }
+  }
+  openModal('pricingModal');
+}
+
+function savePricingPlan() {
+  const id = document.getElementById('pc-id').value;
+  const item = {
+    name:     document.getElementById('pc-name').value.trim(),
+    price:    document.getElementById('pc-price').value.trim(),
+    period:   document.getElementById('pc-period').value.trim(),
+    desc:     document.getElementById('pc-desc').value.trim(),
+    features: document.getElementById('pc-features').value.split(',').map(f => f.trim()).filter(Boolean),
+    cta:      document.getElementById('pc-cta').value.trim(),
+    featured: document.getElementById('pc-featured').checked,
+  };
+  if (!item.name) { toast('Plan name is required', 'error'); return; }
+  if (id) PortfolioStore.updateItem('pricing', id, item);
+  else PortfolioStore.addItem('pricing', item);
+  closeModal('pricingModal');
+  renderPricing();
+  toast(id ? 'Pricing plan updated!' : 'Pricing plan added!');
 }
 
 // ── SETTINGS ──

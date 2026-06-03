@@ -50,6 +50,32 @@
       <span class="nav-icon">🔗</span> Social Links
     </button>
 
+    <div class="nav-group-label">Templates</div>
+    <button class="nav-item" data-section="branding" onclick="showSection('branding', this)">
+      <span class="nav-icon">🏢</span> Branding &amp; Hero
+    </button>
+    <button class="nav-item" data-section="services" onclick="showSection('services', this)">
+      <span class="nav-icon">🛠️</span> Services
+    </button>
+    <button class="nav-item" data-section="team" onclick="showSection('team', this)">
+      <span class="nav-icon">👥</span> Team
+    </button>
+    <button class="nav-item" data-section="gallery" onclick="showSection('gallery', this)">
+      <span class="nav-icon">🖼️</span> Gallery
+    </button>
+    <button class="nav-item" data-section="stats" onclick="showSection('stats', this)">
+      <span class="nav-icon">📊</span> Stats
+    </button>
+    <button class="nav-item" data-section="faq" onclick="showSection('faq', this)">
+      <span class="nav-icon">❓</span> FAQ
+    </button>
+    <button class="nav-item" data-section="work" onclick="showSection('work', this)">
+      <span class="nav-icon">💼</span> Portfolio Work
+    </button>
+    <button class="nav-item" data-section="pricing" onclick="showSection('pricing', this)">
+      <span class="nav-icon">💰</span> Pricing
+    </button>
+
     <div class="nav-group-label">System</div>
     <button class="nav-item" data-section="settings" onclick="showSection('settings', this)">
       <span class="nav-icon">⚙️</span> Settings
@@ -198,6 +224,131 @@
           <button class="btn-save" onclick="saveSocial()">💾 Save Links</button>
         </div>
       </div>
+    </div>
+
+    <!-- BRANDING & HERO -->
+    <div class="section-page" id="section-branding">
+      <div class="section-header"><h2>Branding &amp; Hero</h2></div>
+
+      <div style="margin-bottom:1.5rem">
+        <h3 style="font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1rem">Hero Section</h3>
+        <div class="form-grid">
+          <div class="form-group full"><label>Hero Headline</label><input id="br-headline" placeholder="Building Tomorrow's Technology Today" /></div>
+          <div class="form-group full"><label>Hero Subheading</label><textarea id="br-subheading" rows="2" placeholder="We craft digital experiences..."></textarea></div>
+          <div class="form-group"><label>CTA Button 1</label><input id="br-cta1" placeholder="Get Started" /></div>
+          <div class="form-group"><label>CTA Button 2</label><input id="br-cta2" placeholder="Learn More" /></div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:1.5rem">
+        <h3 style="font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1rem">Company Template (company)</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Company Name</label><input id="br-companyName" placeholder="NovaTech Solutions" /></div>
+          <div class="form-group"><label>Company Tagline</label><input id="br-companyTagline" placeholder="Building Tomorrow's Technology Today" /></div>
+          <div class="form-group full"><label>Company Description</label><textarea id="br-companyDesc" rows="2" placeholder="We are a team of..."></textarea></div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:1.5rem">
+        <h3 style="font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1rem">Creative Agency Template (creative-agency)</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Agency Name</label><input id="br-agencyName" placeholder="Luminary Studio" /></div>
+          <div class="form-group"><label>Agency Tagline</label><input id="br-agencyTagline" placeholder="We Build Digital Experiences" /></div>
+          <div class="form-group full"><label>Agency Description</label><textarea id="br-agencyDesc" rows="2" placeholder="Award-winning creative studio..."></textarea></div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:1.5rem">
+        <h3 style="font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1rem">Photographer Template (photographer)</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Photographer Name</label><input id="br-photographerName" placeholder="Elena Vasquez" /></div>
+          <div class="form-group"><label>Photographer Tagline</label><input id="br-photographerTagline" placeholder="Capturing Life's Most Beautiful Moments" /></div>
+          <div class="form-group full"><label>Photographer Bio</label><textarea id="br-photographerBio" rows="2" placeholder="Award-winning photographer..."></textarea></div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:1.5rem">
+        <h3 style="font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1rem">Freelancer Template (freelancer)</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Freelancer Tagline</label><input id="br-freelancerTagline" placeholder="I Help Businesses Grow Online" /></div>
+          <div class="form-group full"><label>Freelancer Bio</label><textarea id="br-freelancerBio" rows="2" placeholder="Freelance designer & developer..."></textarea></div>
+        </div>
+      </div>
+
+      <div class="save-bar">
+        <span class="save-hint">Branding data is used across all template pages.</span>
+        <div class="save-actions">
+          <button class="btn-reset" onclick="renderBranding()">↩ Reset</button>
+          <button class="btn-save" onclick="saveBranding()">💾 Save Branding</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="section-page" id="section-services">
+      <div class="section-header">
+        <h2>Services</h2>
+        <button class="btn-add" onclick="openServiceModal()">+ Add Service</button>
+      </div>
+      <div class="items-list" id="serviceList"></div>
+    </div>
+
+    <!-- TEAM -->
+    <div class="section-page" id="section-team">
+      <div class="section-header">
+        <h2>Team</h2>
+        <button class="btn-add" onclick="openTeamModal()">+ Add Member</button>
+      </div>
+      <div class="items-list" id="teamList"></div>
+    </div>
+
+    <!-- GALLERY -->
+    <div class="section-page" id="section-gallery">
+      <div class="section-header">
+        <h2>Gallery</h2>
+        <button class="btn-add" onclick="openGalleryModal()">+ Add Item</button>
+      </div>
+      <div class="items-list" id="galleryList"></div>
+    </div>
+
+    <!-- STATS -->
+    <div class="section-page" id="section-stats">
+      <div class="section-header"><h2>Stats</h2></div>
+      <div id="statsList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;"></div>
+      <div class="save-bar" style="margin-top:1.5rem">
+        <span class="save-hint">Stats appear in the company and freelancer templates.</span>
+        <div class="save-actions">
+          <button class="btn-reset" onclick="renderStats()">↩ Reset</button>
+          <button class="btn-save" onclick="saveStats()">💾 Save Stats</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="section-page" id="section-faq">
+      <div class="section-header">
+        <h2>FAQ</h2>
+        <button class="btn-add" onclick="openFaqModal()">+ Add FAQ</button>
+      </div>
+      <div class="items-list" id="faqList"></div>
+    </div>
+
+    <!-- PORTFOLIO WORK -->
+    <div class="section-page" id="section-work">
+      <div class="section-header">
+        <h2>Portfolio Work</h2>
+        <button class="btn-add" onclick="openWorkModal()">+ Add Work</button>
+      </div>
+      <div class="items-list" id="workList"></div>
+    </div>
+
+    <!-- PRICING -->
+    <div class="section-page" id="section-pricing">
+      <div class="section-header">
+        <h2>Pricing Plans</h2>
+        <button class="btn-add" onclick="openPricingModal()">+ Add Plan</button>
+      </div>
+      <div class="items-list" id="pricingList"></div>
     </div>
 
     <!-- SETTINGS -->
@@ -362,6 +513,151 @@
     <div class="modal-footer">
       <button class="btn-cancel" onclick="closeModal('certModal')">Cancel</button>
       <button class="btn-confirm" onclick="saveCertificate()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Service Modal -->
+<div class="modal-overlay" id="serviceModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="serviceModalTitle">Add Service</span>
+      <button class="modal-close" onclick="closeModal('serviceModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="svc-id" />
+      <div class="form-group"><label>Icon (emoji)</label><input id="svc-icon" placeholder="🚀" maxlength="4" /></div>
+      <div class="form-group"><label>Service Title *</label><input id="svc-title" placeholder="Web Development" /></div>
+      <div class="form-group"><label>Description *</label><textarea id="svc-desc" rows="3" placeholder="Describe this service..."></textarea></div>
+      <div class="form-group"><label>Price</label><input id="svc-price" placeholder="From $999" /></div>
+      <div class="form-group"><label>Accent Color</label><input id="svc-color" type="color" value="#3182ce" style="width:60px;height:36px;padding:2px;border-radius:6px;border:1px solid var(--border);background:var(--surface);cursor:pointer" /></div>
+      <div class="form-group"><label>Features (comma-separated)</label><input id="svc-features" placeholder="Custom Design, Responsive, SEO Optimized" /></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('serviceModal')">Cancel</button>
+      <button class="btn-confirm" onclick="saveService()">Save Service</button>
+    </div>
+  </div>
+</div>
+
+<!-- Team Modal -->
+<div class="modal-overlay" id="teamModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="teamModalTitle">Add Team Member</span>
+      <button class="modal-close" onclick="closeModal('teamModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="tm-id" />
+      <div class="form-group"><label>Name *</label><input id="tm-name" placeholder="Sarah Johnson" /></div>
+      <div class="form-group"><label>Role / Title *</label><input id="tm-role" placeholder="CEO & Co-Founder" /></div>
+      <div class="form-group"><label>Bio</label><textarea id="tm-bio" rows="3" placeholder="Short bio..."></textarea></div>
+      <div class="form-group"><label>LinkedIn URL</label><input id="tm-linkedin" placeholder="https://linkedin.com/in/..." /></div>
+      <div class="form-group"><label>Twitter URL</label><input id="tm-twitter" placeholder="https://twitter.com/..." /></div>
+      <div class="form-group">
+        <label>Photo</label>
+        <div style="display:flex;align-items:center;gap:1rem">
+          <div id="tmPhotoPreview" style="width:60px;height:60px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;overflow:hidden">👤</div>
+          <div>
+            <input type="file" id="tmPhotoInput" accept="image/*" style="display:none" onchange="handleTeamPhotoUpload(this)" />
+            <button class="btn-photo" onclick="document.getElementById('tmPhotoInput').click()" style="font-size:.8rem">📷 Upload</button>
+            <button class="btn-photo" onclick="clearTeamPhoto()" style="font-size:.8rem">🗑 Remove</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('teamModal')">Cancel</button>
+      <button class="btn-confirm" onclick="saveTeamMember()">Save Member</button>
+    </div>
+  </div>
+</div>
+
+<!-- Gallery Modal -->
+<div class="modal-overlay" id="galleryModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="galleryModalTitle">Add Gallery Item</span>
+      <button class="modal-close" onclick="closeModal('galleryModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="gl-id" />
+      <div class="form-group"><label>Title *</label><input id="gl-title" placeholder="Mountain Sunrise" /></div>
+      <div class="form-group"><label>Category</label><input id="gl-category" placeholder="landscape" /></div>
+      <div class="form-group"><label>Image URL</label><input id="gl-imageUrl" placeholder="https://example.com/photo.jpg" /></div>
+      <div class="form-group"><label>Fallback Gradient Color</label><input id="gl-color" placeholder="linear-gradient(135deg, #667eea, #764ba2)" /></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('galleryModal')">Cancel</button>
+      <button class="btn-confirm" onclick="saveGalleryItem()">Save Item</button>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ Modal -->
+<div class="modal-overlay" id="faqModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="faqModalTitle">Add FAQ</span>
+      <button class="modal-close" onclick="closeModal('faqModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="fq-id" />
+      <div class="form-group"><label>Question *</label><input id="fq-question" placeholder="What is your development process?" /></div>
+      <div class="form-group"><label>Answer *</label><textarea id="fq-answer" rows="4" placeholder="We follow an agile methodology..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('faqModal')">Cancel</button>
+      <button class="btn-confirm" onclick="saveFaqItem()">Save FAQ</button>
+    </div>
+  </div>
+</div>
+
+<!-- Work Modal -->
+<div class="modal-overlay" id="workModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="workModalTitle">Add Portfolio Work</span>
+      <button class="modal-close" onclick="closeModal('workModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="wk-id" />
+      <div class="form-group"><label>Project Title *</label><input id="wk-title" placeholder="E-Commerce Platform" /></div>
+      <div class="form-group"><label>Client</label><input id="wk-client" placeholder="ShopGlobal" /></div>
+      <div class="form-group"><label>Category</label><input id="wk-category" placeholder="Web Dev" /></div>
+      <div class="form-group"><label>Description *</label><textarea id="wk-desc" rows="3" placeholder="Full-featured e-commerce solution..."></textarea></div>
+      <div class="form-group"><label>Gradient Color</label><input id="wk-color" placeholder="linear-gradient(135deg,#a855f7,#6366f1)" /></div>
+      <div class="form-group"><label>Tags (comma-separated)</label><input id="wk-tags" placeholder="React, Node.js, Stripe" /></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('workModal')">Cancel</button>
+      <button class="btn-confirm" onclick="saveWorkItem()">Save Work</button>
+    </div>
+  </div>
+</div>
+
+<!-- Pricing Modal -->
+<div class="modal-overlay" id="pricingModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="pricingModalTitle">Add Pricing Plan</span>
+      <button class="modal-close" onclick="closeModal('pricingModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="pc-id" />
+      <div class="form-group"><label>Plan Name *</label><input id="pc-name" placeholder="Professional" /></div>
+      <div class="form-group"><label>Price *</label><input id="pc-price" placeholder="$2,499" /></div>
+      <div class="form-group"><label>Period</label><input id="pc-period" placeholder="project" /></div>
+      <div class="form-group"><label>Description</label><textarea id="pc-desc" rows="2" placeholder="The complete solution for growing businesses."></textarea></div>
+      <div class="form-group"><label>Features (comma-separated)</label><textarea id="pc-features" rows="3" placeholder="15-Page Website, Custom Design, CMS Integration"></textarea></div>
+      <div class="form-group"><label>CTA Button Text</label><input id="pc-cta" placeholder="Get Started" /></div>
+      <label style="display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.85rem;text-transform:none;letter-spacing:0">
+        <input type="checkbox" id="pc-featured" /> Mark as featured / highlighted plan
+      </label>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('pricingModal')">Cancel</button>
+      <button class="btn-confirm" onclick="savePricingPlan()">Save Plan</button>
     </div>
   </div>
 </div>

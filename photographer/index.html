@@ -1,23 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Elena Vasquez — Photography</title>
   <meta name="description" content="Fine art and commercial photographer based in New York." />
+  <link rel="stylesheet" href="../assets/css/shared.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
 <!-- NAV -->
 <nav id="navbar">
-  <a href="#hero" class="nav-brand">Elena Vasquez</a>
+  <a href="#hero" class="nav-brand" id="photoNavName">Elena Vasquez</a>
   <ul class="nav-links">
     <li><a href="#work">Work</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#services">Services</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
+  <div id="photoLangSwitcher" class="lang-switcher"></div>
+  <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle theme">🌙</button>
   <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
     <span></span><span></span>
   </button>
@@ -35,9 +38,9 @@
     <div class="hero-gradient"></div>
   </div>
   <div class="hero-content">
-    <p class="hero-eyebrow">Fine Art &amp; Commercial Photography</p>
+    <p class="hero-eyebrow" id="photoTagline">Fine Art &amp; Commercial Photography</p>
     <h1>Capturing <em>Moments</em><br>That Matter</h1>
-    <p class="hero-sub">New York–based photographer specializing in portraits, landscapes, and editorial work. Every frame tells a story.</p>
+    <p class="hero-sub" id="photoBio">New York–based photographer specializing in portraits, landscapes, and editorial work. Every frame tells a story.</p>
     <div class="hero-cta">
       <a href="#work" class="btn-primary">View Portfolio</a>
       <a href="#contact" class="btn-text">Book a Session →</a>
@@ -50,14 +53,14 @@
 </section>
 
 <!-- STATS BAND -->
-<div class="stats-band">
-  <div class="stat-item"><strong>8+</strong><span>Years Experience</span></div>
+<div class="stats-band" id="photoStats">
+  <div class="stat-item" data-stat><strong class="stat-num">8+</strong><span class="stat-label">Years Experience</span></div>
   <div class="stat-sep"></div>
-  <div class="stat-item"><strong>450+</strong><span>Projects Done</span></div>
+  <div class="stat-item" data-stat><strong class="stat-num">450+</strong><span class="stat-label">Projects Done</span></div>
   <div class="stat-sep"></div>
-  <div class="stat-item"><strong>12</strong><span>Awards Won</span></div>
+  <div class="stat-item" data-stat><strong class="stat-num">12</strong><span class="stat-label">Awards Won</span></div>
   <div class="stat-sep"></div>
-  <div class="stat-item"><strong>30+</strong><span>Happy Clients</span></div>
+  <div class="stat-item" data-stat><strong class="stat-num">30+</strong><span class="stat-label">Happy Clients</span></div>
 </div>
 
 <!-- WORK / GALLERY -->
@@ -74,7 +77,7 @@
     </div>
   </div>
 
-  <div class="gallery-masonry" id="gallery">
+  <div class="gallery-masonry" id="galleryGrid">
 
     <div class="gallery-item tall" data-category="portrait" onclick="openLightbox(0)">
       <div class="gallery-img" style="background:linear-gradient(160deg,#667eea 0%,#764ba2 100%)"></div>
@@ -163,7 +166,7 @@
   <div class="services-inner">
     <div class="section-label center">Services</div>
     <h2 class="center">What I Offer</h2>
-    <div class="services-grid">
+    <div class="services-grid" id="photoServices">
 
       <div class="service-card">
         <div class="service-icon">📸</div>
@@ -288,8 +291,8 @@
 <!-- FOOTER -->
 <footer>
   <div class="footer-inner">
-    <div class="footer-brand">Elena Vasquez</div>
-    <div class="footer-social">
+    <div class="footer-brand" id="photoFooterName">Elena Vasquez</div>
+    <div class="footer-social social-bar" id="photoSocial">
       <a href="#">Instagram</a>
       <a href="#">Behance</a>
       <a href="#">500px</a>
@@ -299,5 +302,50 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="../assets/js/portfolio-store.js"></script>
+<script src="../assets/js/analytics-tracker.js"></script>
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/template-loader.js"></script>
+<script>
+  (function() {
+    var data = PortfolioStore.get();
+    var profile = data.profile || {};
+    var branding = data.branding || {};
+
+    // Profile fields
+    var name = branding.photographerName || profile.name;
+    var tagline = branding.photographerTagline || profile.title;
+    var bio = branding.photographerBio || profile.bio;
+
+    // Name in nav and footer
+    if (name) {
+      TemplateLoader.setText('#photoNavName', name);
+      TemplateLoader.setText('#photoFooterName', name);
+    }
+    // Tagline in hero eyebrow
+    if (tagline) TemplateLoader.setText('#photoTagline', tagline);
+    // Bio in hero sub
+    if (bio) TemplateLoader.setText('#photoBio', bio);
+
+    // Gallery — replaces hardcoded items in galleryGrid
+    TemplateLoader.renderGallery('galleryGrid');
+
+    // Services / Pricing in the services grid
+    TemplateLoader.renderPricing('photoServices');
+
+    // Stats band
+    TemplateLoader.renderStats('photoStats');
+
+    // Social links in footer
+    TemplateLoader.renderSocial('photoSocial');
+
+    // Language switcher
+    TemplateLoader.renderLangSwitcher('photoLangSwitcher');
+
+    // Admin FABs
+    TemplateLoader.renderFABs();
+  })();
+</script>
 </body>
 </html>

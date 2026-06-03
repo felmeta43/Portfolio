@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NovaTech Solutions — Enterprise Software</title>
   <meta name="description" content="Enterprise software solutions built for scale. Transform your business with NovaTech." />
+  <link rel="stylesheet" href="../assets/css/shared.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -12,9 +13,9 @@
 <!-- NAV -->
 <header id="header">
   <nav class="nav-container">
-    <a href="#" class="logo">
+    <a href="#" class="logo" id="companyLogo">
       <div class="logo-icon">N</div>
-      NovaTech
+      <span id="companyName">NovaTech</span>
     </a>
     <ul class="nav-links">
       <li><a href="#services">Services</a></li>
@@ -24,6 +25,8 @@
       <li><a href="#pricing">Pricing</a></li>
     </ul>
     <div class="nav-actions">
+      <div id="companyLangSwitcher" class="lang-switcher"></div>
+      <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle theme">🌙</button>
       <a href="#contact" class="nav-contact">Contact Us</a>
       <a href="#pricing" class="btn-cta">Get Started</a>
     </div>
@@ -52,8 +55,8 @@
       <span class="badge-dot"></span>
       Trusted by 500+ Enterprise Companies
     </div>
-    <h1>Enterprise Software<br><span class="highlight">Built for Scale</span></h1>
-    <p class="hero-desc">NovaTech delivers mission-critical software solutions that streamline operations, accelerate growth, and give your teams superpowers.</p>
+    <h1 id="heroHeadline">Enterprise Software<br><span class="highlight">Built for Scale</span></h1>
+    <p class="hero-desc" id="heroSubheading">NovaTech delivers mission-critical software solutions that streamline operations, accelerate growth, and give your teams superpowers.</p>
     <div class="hero-actions">
       <a href="#pricing" class="btn-primary">Start Free Trial</a>
       <a href="#about" class="btn-secondary">
@@ -108,7 +111,7 @@
       <h2>Solutions That Drive Results</h2>
       <p>From ideation to deployment, we build software that solves real business problems.</p>
     </div>
-    <div class="services-grid">
+    <div class="services-grid" id="servicesGrid">
       <div class="service-card">
         <div class="service-icon blue">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
@@ -178,26 +181,26 @@
         </div>
         <a href="#team" class="btn-outline">Meet the Team →</a>
       </div>
-      <div class="metrics-numbers">
-        <div class="metric-card">
-          <div class="metric-num" data-target="500">0</div>
+      <div class="metrics-numbers" id="companyStats">
+        <div class="metric-card" data-stat>
+          <div class="metric-num stat-value" data-target="500">0</div>
           <div class="metric-plus">+</div>
-          <div class="metric-label">Enterprise Clients</div>
+          <div class="metric-label stat-label">Enterprise Clients</div>
         </div>
-        <div class="metric-card">
-          <div class="metric-num" data-target="99">0</div>
+        <div class="metric-card" data-stat>
+          <div class="metric-num stat-value" data-target="99">0</div>
           <div class="metric-plus">.9%</div>
-          <div class="metric-label">Uptime SLA</div>
+          <div class="metric-label stat-label">Uptime SLA</div>
         </div>
-        <div class="metric-card">
-          <div class="metric-num" data-target="80">0</div>
+        <div class="metric-card" data-stat>
+          <div class="metric-num stat-value" data-target="80">0</div>
           <div class="metric-plus">+</div>
-          <div class="metric-label">Team Members</div>
+          <div class="metric-label stat-label">Team Members</div>
         </div>
-        <div class="metric-card">
-          <div class="metric-num" data-target="8">0</div>
+        <div class="metric-card" data-stat>
+          <div class="metric-num stat-value" data-target="8">0</div>
           <div class="metric-plus"> yrs</div>
-          <div class="metric-label">In Business</div>
+          <div class="metric-label stat-label">In Business</div>
         </div>
       </div>
     </div>
@@ -209,7 +212,7 @@
   <div class="container">
     <div class="section-label center">Our Team</div>
     <h2 class="center">Meet the People Behind NovaTech</h2>
-    <div class="team-grid">
+    <div class="team-grid" id="teamGrid">
       <div class="team-card">
         <div class="member-photo" style="background:linear-gradient(135deg,#1a365d,#2d6a9f)"><span>DK</span></div>
         <h3>David Kim</h3>
@@ -289,7 +292,7 @@
       </label>
       <span class="toggle-label" id="annualLabel">Annual <span class="save-badge">Save 20%</span></span>
     </div>
-    <div class="pricing-grid">
+    <div class="pricing-grid" id="pricingGrid">
       <div class="pricing-card">
         <h3>Starter</h3>
         <div class="price-display">
@@ -401,8 +404,9 @@
 <footer>
   <div class="footer-top">
     <div class="footer-brand">
-      <div class="footer-logo"><div class="logo-icon sm">N</div> NovaTech</div>
-      <p>Enterprise software solutions built for the companies of tomorrow.</p>
+      <div class="footer-logo"><div class="logo-icon sm">N</div> <span id="companyFooterName">NovaTech</span></div>
+      <p id="companyFooterDesc">Enterprise software solutions built for the companies of tomorrow.</p>
+      <div class="social-bar" id="companySocial" style="margin-top:.75rem"></div>
     </div>
     <div class="footer-links-grid">
       <div class="fl-col"><h4>Product</h4><a href="#">Features</a><a href="#">Pricing</a><a href="#">Changelog</a><a href="#">Roadmap</a></div>
@@ -422,5 +426,54 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="../assets/js/portfolio-store.js"></script>
+<script src="../assets/js/analytics-tracker.js"></script>
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/template-loader.js"></script>
+<script>
+  (function() {
+    var data = PortfolioStore.get();
+    var branding = data.branding || {};
+
+    // Company name
+    var companyName = branding.companyName;
+    if (companyName) {
+      TemplateLoader.setText('#companyName', companyName);
+      TemplateLoader.setText('#companyFooterName', companyName);
+    }
+
+    // Company desc
+    var companyDesc = branding.companyDesc;
+    if (companyDesc) TemplateLoader.setText('#companyFooterDesc', companyDesc);
+
+    // Hero
+    TemplateLoader.renderHero({
+      headlineSelector: '#heroHeadline',
+      subSelector: '#heroSubheading'
+    });
+
+    // Services grid
+    TemplateLoader.renderServices('servicesGrid', 'company');
+
+    // Team grid
+    TemplateLoader.renderTeam('teamGrid', 'company');
+
+    // Stats / metrics
+    TemplateLoader.renderStats('companyStats');
+
+    // Pricing grid
+    TemplateLoader.renderPricing('pricingGrid');
+
+    // Social links
+    TemplateLoader.renderSocial('companySocial');
+
+    // Language switcher
+    TemplateLoader.renderLangSwitcher('companyLangSwitcher');
+
+    // Admin FABs
+    TemplateLoader.renderFABs();
+  })();
+</script>
 </body>
 </html>
