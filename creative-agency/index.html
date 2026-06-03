@@ -1,19 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Luminary Studio — Creative Agency</title>
   <meta name="description" content="We craft bold digital experiences that ignite brands and captivate audiences." />
+  <link rel="stylesheet" href="../assets/css/shared.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
 <!-- NAV -->
 <nav id="navbar">
-  <a href="#" class="nav-logo">
+  <a href="#" class="nav-logo" id="agencyLogo">
     <div class="logo-mark">L</div>
-    Luminary
+    <span id="agencyName">Luminary</span>
   </a>
   <ul class="nav-links">
     <li><a href="#work">Work</a></li>
@@ -21,6 +22,8 @@
     <li><a href="#process">Process</a></li>
     <li><a href="#about">About</a></li>
   </ul>
+  <div id="agencyLangSwitcher" class="lang-switcher"></div>
+  <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle theme">🌙</button>
   <a href="#contact" class="nav-cta">Start a Project</a>
   <button class="menu-btn" id="menuBtn">
     <span></span><span></span>
@@ -49,7 +52,7 @@
       <span class="title-gradient">Bold</span><br>
       Experiences
     </h1>
-    <p class="hero-desc">Luminary is a full-service creative agency helping startups and established brands stand out in a crowded world.</p>
+    <p class="hero-desc" id="agencyHeroDesc">Luminary is a full-service creative agency helping startups and established brands stand out in a crowded world.</p>
     <div class="hero-actions">
       <a href="#work" class="btn-primary">
         View Our Work
@@ -91,7 +94,7 @@
     <div class="work-label">Selected Work</div>
     <h2>Projects We're Proud Of</h2>
   </div>
-  <div class="work-grid">
+  <div class="work-grid" id="agencyWorkGrid">
 
     <a href="#" class="work-item large">
       <div class="work-img" style="background:linear-gradient(135deg,#a855f7 0%,#6366f1 100%)"></div>
@@ -154,7 +157,7 @@
       <h2>Creative Services<br>That Move Brands</h2>
       <p>We combine strategy, design, and technology to create work that resonates — and converts.</p>
     </div>
-    <div class="services-list">
+    <div class="services-list" id="agencyServicesList">
       <div class="service-item" data-num="01">
         <div class="si-icon">🎨</div>
         <div class="si-content">
