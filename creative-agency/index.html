@@ -350,8 +350,9 @@
   <div class="footer-inner">
     <div class="footer-top">
       <div class="footer-brand">
-        <div class="footer-logo"><div class="logo-mark sm">L</div> Luminary</div>
-        <p>We craft bold digital experiences that ignite brands.</p>
+        <div class="footer-logo"><div class="logo-mark sm">L</div> <span id="agencyFooterName">Luminary</span></div>
+        <p id="agencyFooterDesc">We craft bold digital experiences that ignite brands.</p>
+        <div class="social-bar" id="agencySocial" style="margin-top:.75rem"></div>
       </div>
       <div class="footer-nav">
         <div><h4>Studio</h4><a href="#">Work</a><a href="#">Services</a><a href="#">Process</a><a href="#">About</a></div>
@@ -366,5 +367,50 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="../assets/js/portfolio-store.js"></script>
+<script src="../assets/js/analytics-tracker.js"></script>
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/template-loader.js"></script>
+<script>
+  (function() {
+    var data = PortfolioStore.get();
+    var branding = data.branding || {};
+
+    // Agency name
+    var agencyName = branding.agencyName;
+    if (agencyName) {
+      TemplateLoader.setText('#agencyName', agencyName);
+      TemplateLoader.setText('#agencyFooterName', agencyName);
+    }
+
+    // Agency tagline and desc
+    var agencyTagline = branding.agencyTagline;
+    var agencyDesc = branding.agencyDesc;
+    if (agencyTagline) TemplateLoader.setText('.hero-tag', agencyTagline);
+    if (agencyDesc) TemplateLoader.setText('#agencyHeroDesc', agencyDesc);
+    if (agencyDesc) TemplateLoader.setText('#agencyFooterDesc', agencyDesc);
+
+    // Hero headline / subheading
+    TemplateLoader.renderHero({
+      subSelector: '#agencyHeroDesc'
+    });
+
+    // Work grid — agency style
+    TemplateLoader.renderWork('agencyWorkGrid', 'agency');
+
+    // Services list — agency style
+    TemplateLoader.renderServices('agencyServicesList', 'agency');
+
+    // Social links
+    TemplateLoader.renderSocial('agencySocial');
+
+    // Language switcher
+    TemplateLoader.renderLangSwitcher('agencyLangSwitcher');
+
+    // Admin FABs
+    TemplateLoader.renderFABs();
+  })();
+</script>
 </body>
 </html>

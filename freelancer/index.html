@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jordan Blake — Freelance Designer & Developer</title>
   <meta name="description" content="Freelance product designer and front-end developer. I help startups ship beautiful products fast." />
+  <link rel="stylesheet" href="../assets/css/shared.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
 <!-- NAV -->
 <nav id="navbar">
-  <a href="#hero" class="nav-logo">Jordan<span>.</span></a>
+  <a href="#hero" class="nav-logo" id="freelancerNavName">Jordan<span>.</span></a>
   <ul class="nav-links">
     <li><a href="#services">Services</a></li>
     <li><a href="#work">Work</a></li>
@@ -19,9 +20,11 @@
     <li><a href="#testimonials">Reviews</a></li>
     <li><a href="#contact">Hire Me</a></li>
   </ul>
-  <div class="nav-status">
+  <div class="nav-status" id="freelancerAvailability">
     <span class="status-dot"></span> Available for work
   </div>
+  <div id="freelancerLangSwitcher" class="lang-switcher"></div>
+  <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle theme">🌙</button>
   <button class="menu-toggle" id="menuToggle">
     <span></span><span></span><span></span>
   </button>
@@ -45,21 +48,21 @@
       <div class="avatar-ring">
         <div class="avatar">JB</div>
       </div>
-      <div class="avatar-badge">
+      <div class="avatar-badge" id="freelancerBadge">
         <span class="ab-dot"></span>
         Open to Projects
       </div>
     </div>
     <div class="hero-text">
       <p class="hero-label">👋 Hi there! I'm</p>
-      <h1>Jordan Blake</h1>
-      <h2 class="hero-subtitle">Freelance Designer<br>&amp; Front-End Developer</h2>
-      <p class="hero-desc">I help startups and entrepreneurs build products people love — from wireframe to working code. Fast, focused, and collaborative.</p>
+      <h1 id="freelancerName">Jordan Blake</h1>
+      <h2 class="hero-subtitle" id="freelancerTagline">Freelance Designer<br>&amp; Front-End Developer</h2>
+      <p class="hero-desc" id="freelancerBio">I help startups and entrepreneurs build products people love — from wireframe to working code. Fast, focused, and collaborative.</p>
       <div class="hero-actions">
         <a href="#contact" class="btn-primary">Book a Free Call</a>
         <a href="#work" class="btn-outline">See My Work</a>
       </div>
-      <div class="hero-social">
+      <div class="hero-social social-bar" id="freelancerSocial">
         <a href="#">Twitter</a>
         <a href="#">LinkedIn</a>
         <a href="#">Dribbble</a>
@@ -80,7 +83,7 @@
   <div class="container">
     <div class="section-eyebrow">What I Do Best</div>
     <h2 class="section-title">Services</h2>
-    <div class="services-grid">
+    <div class="services-grid" id="freelancerServices">
 
       <div class="service-card">
         <div class="sc-icon" style="background:linear-gradient(135deg,#f7971e,#ffd200)">🎨</div>
@@ -131,7 +134,7 @@
   <div class="container">
     <div class="section-eyebrow">Portfolio</div>
     <h2 class="section-title">Recent Work</h2>
-    <div class="work-grid">
+    <div class="work-grid" id="freelancerWorkGrid">
 
       <div class="work-card">
         <div class="wc-img" style="background:linear-gradient(135deg,#f7971e,#ffd200)">
@@ -273,7 +276,7 @@
   <div class="container">
     <div class="section-eyebrow">FAQ</div>
     <h2 class="section-title">Common Questions</h2>
-    <div class="faq-grid">
+    <div class="faq-grid" id="freelancerFaq">
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">
           What's your availability?
@@ -375,10 +378,10 @@
 <footer>
   <div class="footer-inner">
     <div class="footer-left">
-      <div class="footer-name">Jordan Blake</div>
-      <p>Freelance Designer &amp; Developer · Austin, TX</p>
+      <div class="footer-name" id="freelancerFooterName">Jordan Blake</div>
+      <p id="freelancerFooterTagline">Freelance Designer &amp; Developer · Austin, TX</p>
     </div>
-    <div class="footer-links">
+    <div class="footer-links social-bar" id="freelancerFooterSocial">
       <a href="#">Twitter</a>
       <a href="#">LinkedIn</a>
       <a href="#">Dribbble</a>
@@ -389,5 +392,58 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="../assets/js/portfolio-store.js"></script>
+<script src="../assets/js/analytics-tracker.js"></script>
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/template-loader.js"></script>
+<script>
+  (function() {
+    var data = PortfolioStore.get();
+    var profile = data.profile || {};
+    var branding = data.branding || {};
+
+    // Freelancer name
+    var name = profile.name;
+    if (name) {
+      TemplateLoader.setText('#freelancerName', name);
+      TemplateLoader.setText('#freelancerNavName', name);
+      TemplateLoader.setText('#freelancerFooterName', name);
+    }
+
+    // Tagline
+    var tagline = branding.freelancerTagline || profile.title;
+    if (tagline) {
+      TemplateLoader.setText('#freelancerTagline', tagline);
+      TemplateLoader.setText('#freelancerFooterTagline', tagline);
+    }
+
+    // Bio
+    var bio = branding.freelancerBio || profile.bio;
+    if (bio) TemplateLoader.setText('#freelancerBio', bio);
+
+    // Profile photo in avatar
+    TemplateLoader.renderProfilePhoto('.avatar', '.avatar');
+
+    // Services grid
+    TemplateLoader.renderServices('freelancerServices', 'freelancer');
+
+    // Work/cases grid
+    TemplateLoader.renderWork('freelancerWorkGrid', 'freelancer');
+
+    // FAQ
+    TemplateLoader.renderFaq('freelancerFaq');
+
+    // Social links (hero + footer)
+    TemplateLoader.renderSocial('freelancerSocial');
+    TemplateLoader.renderSocial('freelancerFooterSocial');
+
+    // Language switcher
+    TemplateLoader.renderLangSwitcher('freelancerLangSwitcher');
+
+    // Admin FABs
+    TemplateLoader.renderFABs();
+  })();
+</script>
 </body>
 </html>
